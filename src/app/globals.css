@@ -113,7 +113,7 @@ figure {
   width: min(1200px, calc(100vw - var(--rail-w)));
   background: var(--paper);
   border-inline: var(--line) solid var(--ink);
-  overflow: hidden;
+  overflow: clip; /* unlike hidden, the stage can't be scrolled by script or anchors */
 }
 .frame {
   --pad-x: clamp(16px, 3vw, 40px);

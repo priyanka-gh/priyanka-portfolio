@@ -106,8 +106,22 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
     };
     show(fromHash(), { instant: true });
     const onHash = () => show(fromHash());
+    // links to a frame turn the page themselves, so the browser never tries
+    // to scroll the stage to bring the target into view
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const i = frames.findIndex((f) => `#${f.id}` === a.getAttribute("href"));
+      if (i < 0) return;
+      e.preventDefault();
+      show(i);
+    };
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
   }, [frames, show]);
 
   // refit when the window changes size, and once fonts and images settle
@@ -130,6 +144,10 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.repeat && ["ArrowRight", "ArrowDown", "PageDown", "ArrowLeft", "ArrowUp", "PageUp", " "].includes(e.key)) {
+        e.preventDefault(); // holding a key turns one page, not a flurry
+        return;
+      }
       const onControl = t.closest("button, a");
       if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !onControl && !e.shiftKey)) {
         e.preventDefault();
@@ -154,13 +172,24 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    // A trackpad swipe keeps sending wheel events for a second or more as it
+    // glides to a stop. One gesture must turn exactly one page, so after a
+    // turn the wheel stays locked until the events go quiet for a moment.
+    const QUIET_MS = 220;
     let acc = 0;
-    let last = 0;
+    let lastEvent = 0;
+    let locked = false;
     let scrolledAt = 0;
     const onWheel = (e: WheelEvent) => {
+      const now = performance.now();
+      if (now - lastEvent > QUIET_MS) {
+        locked = false; // the previous gesture has ended
+        acc = 0;
+      }
+      lastEvent = now;
+
       const frame = (e.target as HTMLElement).closest<HTMLElement>(".frame");
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      const now = performance.now();
       // only a frame that can actually scroll gets first claim on the wheel
       // (the cover clips its tilted ticker, so it is taller but never scrolls)
       const scrollable = frame && /(auto|scroll)/.test(getComputedStyle(frame).overflowY);
@@ -169,22 +198,16 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
         const atEnd = frame.scrollTop + frame.clientHeight >= frame.scrollHeight - 2;
         if ((delta > 0 && !atEnd) || (delta < 0 && !atTop)) {
           scrolledAt = now; // let it scroll
+          locked = true; // and don't let this gesture's tail turn the page
           return;
         }
       }
       e.preventDefault();
-      // momentum from scrolling a frame must not spill over into a page turn:
-      // the page turns only on a fresh gesture after scrolling has settled
-      if (now - scrolledAt < 600) {
-        scrolledAt = now;
-        return;
-      }
-      if (now - last > 180) acc = 0; // a new gesture
-      last = now;
+      if (locked || busy.current || now - scrolledAt < 600) return;
       acc += delta;
-      if (busy.current) return;
-      if (Math.abs(acc) > 60) {
+      if (Math.abs(acc) > 50) {
         go(acc > 0 ? 1 : -1);
+        locked = true;
         acc = 0;
       }
     };
