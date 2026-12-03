@@ -154,3 +154,71 @@ export const origin = [
   { year: "Sep 2024", title: "Goes full time", detail: "Software Engineer" },
   { year: "Apr 2026", title: "Levels up", detail: "Senior Software Engineer" },
 ];
+
+/* ── Chapter 6: Extras (番外編), the bonus pages at the back of the volume ── */
+// Everything here is from Priyanka; the stat numbers are jokes, edit freely.
+
+export const dataFile = {
+  fields: [
+    { label: "Hometown", value: "Ghaziabad, Uttar Pradesh" },
+    { label: "Fuel", value: "Ramen. Chai is a supporting character." },
+    { label: "Catchphrase", value: "“It is what it is.”" },
+    { label: "Natural enemy", value: "Animals. All of them. Yes, even that one." },
+    { label: "Powered by", value: "Majboori (Hindi for “no other option”). See the comic." },
+    { label: "Levelling up", value: "Working with AI. It says it's going great." },
+    { label: "Cares about", value: "Politics and women's rights. Will bring them up at dinner." },
+    { label: "Self-assessment", value: "“Very basic.” The rest of this file disagrees." },
+  ],
+  stats: [
+    { label: "Mandala symmetry", value: 10 },
+    { label: "Ramen capacity", value: 11 },
+    { label: "Wanderlust", value: 9 },
+    { label: "K-drama self-control", value: 2 },
+    { label: "Courage around animals", value: 1 },
+  ],
+};
+
+export const offTheClock = [
+  {
+    sfx: "SKRITCH",
+    title: "Drawing",
+    text: "Sketchbooks over screens, whenever the laptop lets her go.",
+    aside: "Can draw a perfect circle. Can't find her pen.",
+  },
+  {
+    sfx: "SPLAT!",
+    title: "Painting",
+    text: "Acrylics, watercolours, whatever's open on the table.",
+    aside: "Mostly on the canvas.",
+  },
+  {
+    sfx: "TAP TAP",
+    title: "Mandalas",
+    text: "Hours of tiny, symmetrical, deeply calming lines.",
+    aside: "The only thing she centres more carefully than a div.",
+  },
+  {
+    sfx: "WHOOSH",
+    title: "Travel",
+    text: "New cities, old streets, far too many photos.",
+    aside: "Window seat or no seat.",
+  },
+];
+
+export const watchlist = [
+  { title: "Your Name", kind: "Film", note: "The sky in this one lives rent-free in her head." },
+  { title: "A Silent Voice", kind: "Film", note: "Cried. Recommends it anyway." },
+  { title: "I Want to Eat Your Pancreas", kind: "Film", note: "Yes, that's the real title. Bring tissues." },
+  { title: "Death Note", kind: "Series", note: "Also keeps a notebook. Hers is full of TODOs." },
+  { title: "K-dramas", kind: "Ongoing", note: "“Just one episode.” Narrator: it was not one episode." },
+];
+
+// a four-panel comic (yonkoma): how she got into coding
+export const yonkoma = [
+  { caption: "Teen me, choosing a career.", bubble: "Artist? Traveller? Professional mandala person?" },
+  { caption: "Life, replying:", sfx: "MAJBOORI", note: "(Hindi: no other option whatsoever)" },
+  { caption: "Learning to code, reluctantly.", code: "useEffect ran twice.\nWhy.\nWHY." },
+  { caption: "Senior engineer now. Still paints on weekends.", bubble: "Plot twist: I like it." },
+];
+
+export const postscript = "P.S. Ramen recommendations in Gurugram are also accepted as a way to say hi.";

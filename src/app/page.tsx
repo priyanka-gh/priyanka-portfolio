@@ -7,6 +7,8 @@ import { CenterTheDiv } from "@/components/CenterTheDiv";
 import { CountUp } from "@/components/CountUp";
 import { Hanko } from "@/components/Hanko";
 import { Ink } from "@/components/Ink";
+import { Doodle } from "@/components/Doodle";
+import { Mandala } from "@/components/Mandala";
 import { Pager } from "@/components/Pager";
 import { SpeechBubble } from "@/components/SpeechBubble";
 import { Ticker } from "@/components/Ticker";
@@ -15,6 +17,11 @@ import {
   about,
   bubbleLines,
   characterSheet,
+  dataFile,
+  offTheClock,
+  postscript,
+  watchlist,
+  yonkoma,
   menace,
   origin,
   profile,
@@ -31,6 +38,8 @@ const chapters = [
   { id: "quest", n: 3, kanji: "第3話", title: "Side quest" },
   { id: "sheet", n: 4, kanji: "第4話", title: "Character profile" },
   { id: "origin", n: 5, kanji: "第5話", title: "Origin story" },
+  // 番外編 (bangaihen): the bonus chapter at the back of a manga volume
+  { id: "extras", n: 6, kanji: "番外編", title: "Extras" },
 ] as const;
 
 function ChapterTitle({ id, title, note }: { id: (typeof chapters)[number]["id"]; title?: string; note?: string }) {
@@ -41,7 +50,7 @@ function ChapterTitle({ id, title, note }: { id: (typeof chapters)[number]["id"]
         {c.kanji}
       </span>
       <p className="chapter-no">
-        Chapter {c.n}
+        {c.id === "extras" ? "Bonus chapter" : `Chapter ${c.n}`}
         {note ? `, ${note}` : ""}
       </p>
       <h2>{title ?? c.title}</h2>
@@ -59,6 +68,10 @@ const FRAMES = [
   { id: "sheet", chapter: "sheet", label: "Character profile" },
   { id: "ultimate", chapter: "sheet", label: "Ultimate move" },
   { id: "origin", chapter: "origin", label: "Origin story" },
+  { id: "extras", chapter: "extras", label: "Character data file" },
+  { id: "off-clock", chapter: "extras", label: "Off the clock" },
+  { id: "watchlist", chapter: "extras", label: "The watchlist" },
+  { id: "yonkoma", chapter: "extras", label: "How I got into coding" },
   { id: "contact", chapter: "contact", label: "To be continued" },
 ];
 
@@ -325,6 +338,116 @@ export default function Home() {
           </ol>
         </section>
 
+        {/* ── Chapter 6: Extras (番外編) ── */}
+        <section id="extras" className="frame chapter frame-datafile" aria-label="Extras: character data file">
+          <ChapterTitle id="extras" title="Character data file" />
+          <div className="datafile">
+            <div className="datafile-art">
+              <Mandala />
+              <p className="datafile-caption">Drawn here in code. On paper, these take her an afternoon.</p>
+            </div>
+            <div className="datafile-sheet">
+              <p className="datafile-stamp" aria-hidden="true">
+                CLASSIFIED-ISH
+              </p>
+              <dl className="datafile-fields">
+                {dataFile.fields.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="stat-bars" aria-label="Stats, out of 10">
+                {dataFile.stats.map((s) => (
+                  <li key={s.label} style={{ "--v": Math.min(s.value, 10) / 10 } as CSSProperties}>
+                    <span className="stat-name">{s.label}</span>
+                    <span className="stat-track" aria-hidden="true">
+                      <span className="stat-fill" />
+                    </span>
+                    <span className={`stat-num${s.value > 10 ? " is-over" : ""}`}>{s.value}/10</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="off-clock" className="frame chapter" aria-label="Extras: off the clock">
+          <ChapterTitle id="extras" title="Off the clock" />
+          <div className="hobbies">
+            {offTheClock.map((h, i) => (
+              <article
+                key={h.title}
+                className={`shape slam hobby hobby-${i + 1}`}
+                style={{ "--k": i, "--r": `${[-1.4, 1.2, -0.8, 1.6][i]}deg` } as CSSProperties}
+              >
+                <Ink className="hobby-in">
+                  <span className="hobby-n" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{h.title}</h3>
+                  <p>{h.text}</p>
+                  <Doodle i={i} />
+                </Ink>
+                <span className="sfx sfx-pop" aria-hidden="true">
+                  {h.sfx}
+                </span>
+                <p className="aside">{h.aside}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="watchlist" className="frame chapter" aria-label="Extras: the watchlist">
+          <ChapterTitle id="extras" title="The watchlist" note="rewatch counts classified" />
+          <ul className="tickets">
+            {watchlist.map((w, i) => (
+              <li
+                key={w.title}
+                className="ticket slam"
+                style={{ "--k": i, "--r": `${[-3, 2, -1.5, 2.5, -2][i]}deg` } as CSSProperties}
+              >
+                <span className="ticket-kind">{w.kind}</span>
+                <h3>{w.title}</h3>
+                <p>{w.note}</p>
+                <span className="ticket-stub" aria-hidden="true">
+                  ADMIT ONE
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="yonkoma" className="frame chapter" aria-label="Extras: how I got into coding, a four-panel comic">
+          <ChapterTitle id="extras" title="How I got into coding" note="a four-panel comic" />
+          <ol className="yonkoma">
+            {yonkoma.map((y, i) => (
+              <li key={y.caption} className={`yk yk-${i + 1} slam`} style={{ "--k": i * 2 } as CSSProperties}>
+                <p className="yk-caption">{y.caption}</p>
+                <div className="yk-panel">
+                  {i === 0 && (
+                    <Art src={chinArt} alt="Teenage Priyanka, thinking" sizes="300px" position="50% 18%" />
+                  )}
+                  {i === 3 && <Art src={laughArt} alt="Priyanka now, laughing" sizes="300px" position="50% 20%" />}
+                  {y.sfx && (
+                    <span className="yk-sfx" aria-label={`${y.sfx} ${y.note ?? ""}`}>
+                      {y.sfx}
+                    </span>
+                  )}
+                  {y.note && <span className="yk-note">{y.note}</span>}
+                  {y.code && (
+                    <pre className="yk-code">
+                      <code>{y.code}</code>
+                    </pre>
+                  )}
+                  {y.bubble && <span className="yk-bubble">{y.bubble}</span>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* ── Finale ── */}
         <section id="contact" className="frame finale" aria-labelledby="contact-title">
           <div className="finale-text">
@@ -342,6 +465,7 @@ export default function Home() {
             <p className="finale-sub">
               The next chapter could be at your company. I&apos;d love to hear what you&apos;re building.
             </p>
+            <p className="finale-ps">{postscript}</p>
             <ul className="finale-links">
               <li>
                 <a href={`mailto:${profile.email}`}>Email me</a>

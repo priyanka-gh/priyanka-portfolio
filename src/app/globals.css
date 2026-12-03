@@ -2140,6 +2140,7 @@ figure {
     writing-mode: horizontal-tb;
     padding: 6px 10px;
     font-size: 13px;
+    white-space: nowrap;
   }
   .pager {
     left: auto;
@@ -2181,5 +2182,668 @@ figure {
 @media (max-width: 760px) {
   .pager-hint {
     top: 10px;
+  }
+}
+
+/* ══ Chapter 6: Extras (番外編) ═══════════════ */
+
+/* ── Character data file ── */
+.datafile {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: clamp(10px, 2vh, 24px);
+}
+.datafile-art {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.datafile-caption {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tone-dark);
+  text-align: center;
+  max-width: 30ch;
+}
+.mandala {
+  position: relative;
+  width: min(100%, 46vh, 400px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.mandala svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mandala svg * {
+  transition: fill 0.5s ease;
+}
+.mandala-spin {
+  transform-origin: 0 0;
+  animation: mandala-turn 90s linear infinite;
+}
+.mandala:hover .mandala-spin {
+  animation-duration: 20s;
+}
+.mandala:focus-visible {
+  outline: var(--line) solid var(--seal);
+  outline-offset: 6px;
+}
+@keyframes mandala-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.mandala-hint {
+  position: absolute;
+  right: -4px;
+  bottom: 4%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  rotate: -6deg;
+}
+/* draw the rings in from the centre out, like a pen would */
+.frame .mandala .ink-in {
+  stroke-dasharray: 1;
+  animation: ink-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(0.4s + var(--ring) * 0.28s);
+}
+.frame .mandala circle.ink-in[stroke-dasharray] {
+  /* the dashed outer ring keeps its dashes; it fades in instead */
+  stroke-dasharray: 3 7;
+  animation-name: pop-fade;
+}
+.frame .mandala .pop-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-dot 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(0.7s + var(--ring) * 0.28s);
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+@keyframes pop-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-dot {
+  from {
+    scale: 0;
+  }
+}
+
+.datafile-sheet {
+  position: relative;
+  border: var(--line) solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  background:
+    repeating-linear-gradient(transparent 0 33px, #0000000f 33px 34px),
+    var(--paper);
+  padding: clamp(18px, 2.4vw, 28px);
+  transform: rotate(0.6deg);
+}
+.datafile-stamp {
+  position: absolute;
+  top: -16px;
+  right: 18px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--seal);
+  border: 3px solid var(--seal);
+  padding: 4px 10px;
+  background: var(--paper);
+  rotate: 7deg;
+}
+.frame .datafile-stamp {
+  animation: stamp-down 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both 1.6s;
+}
+@keyframes stamp-down {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+.datafile-fields {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+.datafile-fields > div {
+  display: grid;
+  grid-template-columns: 16ch 1fr;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1.5px dashed #0000004d;
+}
+.datafile-fields dt {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+.datafile-fields dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.stat-bars {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.stat-bars li {
+  display: grid;
+  grid-template-columns: 23ch 1fr 5ch;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stat-track {
+  position: relative;
+  height: 14px;
+  border: 2px solid var(--ink);
+  background: var(--halftone), var(--paper);
+}
+.stat-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  background: var(--ink);
+  transform-origin: left;
+}
+.stat-bars li:nth-child(odd) .stat-fill {
+  background: var(--seal);
+}
+.frame .stat-fill {
+  animation: fill-bar 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+  animation-delay: calc(1s + var(--i, 0) * 0.12s);
+}
+.stat-bars li:nth-child(2) { --i: 1; }
+.stat-bars li:nth-child(3) { --i: 2; }
+.stat-bars li:nth-child(4) { --i: 3; }
+.stat-bars li:nth-child(5) { --i: 4; }
+@keyframes fill-bar {
+  from {
+    scale: 0 1;
+  }
+}
+.stat-num {
+  font-family: var(--font-display);
+  text-align: right;
+}
+/* 11 out of 10: the bar can't contain it */
+.stat-num.is-over {
+  color: var(--seal);
+  animation: rattle 0.5s steps(2) infinite;
+}
+
+/* ── Off the clock ── */
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px 24px;
+  padding-top: 30px;
+  margin-top: clamp(8px, 2vh, 20px);
+}
+.hobby {
+  min-height: 0;
+}
+.hobby-1 { --cut: polygon(0 3%, 100% 0, 98% 100%, 2% 97%); }
+.hobby-2 { --cut: polygon(4% 0, 100% 3%, 96% 100%, 0 96%); }
+.hobby-3 { --cut: polygon(0 0, 97% 4%, 100% 100%, 3% 97%); }
+.hobby-4 { --cut: polygon(2% 4%, 100% 0, 97% 97%, 0 100%); }
+.hobby-2 .shape-in,
+.hobby-4 .shape-in {
+  background: var(--halftone), var(--paper);
+}
+.hobby-2 .hobby-in > *,
+.hobby-4 .hobby-in > * {
+  background: var(--paper);
+  box-shadow: 0 0 0 8px var(--paper);
+}
+.hobby-in {
+  padding: 52px 20px 58px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: clamp(260px, 52vh, 470px);
+}
+.hobby-n {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  align-self: flex-start;
+}
+.hobby h3 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+.hobby p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.hobby .sfx {
+  font-size: clamp(26px, 2.8vw, 40px);
+  right: 8px;
+}
+.hobby-2 .sfx { color: var(--seal); text-shadow: 4px 4px 0 var(--ink); }
+.hobby .aside {
+  left: 10px;
+  right: 10px;
+  max-width: none;
+  white-space: normal;
+  border-radius: 18px;
+  font-size: 13px;
+}
+.hobby:nth-child(even) .aside {
+  transform: rotate(2deg);
+}
+.hobby:hover {
+  scale: 1.03;
+}
+.hobby:hover .sfx {
+  animation: rattle 0.35s steps(2) infinite;
+}
+
+/* ── The watchlist: ticket stubs ── */
+.tickets {
+  list-style: none;
+  margin: clamp(16px, 5vh, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(34px, 6vh, 60px) 30px;
+}
+.ticket {
+  grid-column: span 2;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 14px;
+  padding: 26px 22px 26px 28px;
+  min-height: clamp(170px, 25vh, 230px);
+  background: var(--paper);
+  border: var(--line) solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* punched notches on both sides */
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ticket::before {
+  left: -14px;
+  clip-path: inset(0 0 0 50%);
+}
+.ticket::after {
+  right: -14px;
+  clip-path: inset(0 50% 0 0);
+}
+/* the last two sit centred under the first three */
+.ticket:nth-child(4) { grid-column: 2 / 4; }
+.ticket:nth-child(5) { grid-column: 4 / 6; }
+.ticket:hover {
+  scale: 1.04;
+  z-index: 2;
+}
+.ticket:nth-child(odd) {
+  background: var(--halftone), var(--paper);
+}
+.ticket:nth-child(odd) > :not(.ticket-stub) {
+  background: var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.ticket-kind {
+  grid-column: 1;
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper) !important;
+  background: var(--ink) !important;
+  box-shadow: none !important;
+  padding: 3px 9px;
+}
+.ticket h3 {
+  grid-column: 1;
+  margin-top: 14px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.1;
+}
+.ticket p {
+  grid-column: 1;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.ticket-stub {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  writing-mode: vertical-rl;
+  border-left: 2.5px dashed var(--ink);
+  padding-left: 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--seal);
+  text-align: center;
+}
+
+/* ── Yonkoma (4-koma): read top to bottom, in two columns ── */
+.yonkoma {
+  list-style: none;
+  margin: clamp(8px, 2vh, 20px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 30px;
+  counter-reset: yk;
+}
+.yk {
+  counter-increment: yk;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+.yk::before {
+  content: counter(yk);
+  grid-row: 1 / -1;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+.yk:nth-child(2)::before,
+.yk:nth-child(4)::before {
+  background: var(--seal);
+}
+.yk-caption {
+  font-size: 14px;
+  font-weight: 700;
+}
+.yk-panel {
+  position: relative;
+  overflow: hidden;
+  height: clamp(170px, 27vh, 250px);
+  border: var(--line) solid var(--ink);
+  background: var(--paper);
+}
+.yk-panel .art {
+  object-fit: cover;
+}
+.yk-1 .yk-panel .art {
+  /* a little faded: it's a flashback */
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.85;
+}
+.yk-1 .yk-panel::after {
+  /* flashback panels get a soft vignette */
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 40px 18px var(--paper);
+  pointer-events: none;
+}
+.yk-bubble {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  max-width: 54%;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 50% / 46%;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.yk-1 .yk-bubble {
+  /* a thought bubble: dotted trail of circles */
+  border-style: solid;
+}
+.yk-1 .yk-bubble::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: -18px;
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: -14px 12px 0 -3px var(--paper), -14px 12px 0 -0.5px var(--ink);
+}
+.yk-4 .yk-bubble {
+  left: auto;
+  right: 12px;
+  border-radius: 14px;
+}
+.yk-4 .yk-bubble::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -14px;
+  border: 7px solid transparent;
+  border-top: 10px solid var(--ink);
+  border-left-color: var(--ink);
+}
+/* panel 2: life answers in one enormous word */
+.yk-2 .yk-panel {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, var(--ink) 0 1.2deg, transparent 1.2deg 7deg),
+    var(--paper);
+}
+.yk-2 .yk-panel::before {
+  /* clear the middle of the speed lines for the word */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 40% at 50% 50%, var(--paper) 70%, transparent 72%);
+}
+.yk-sfx {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  line-height: 1;
+  color: var(--seal);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+  rotate: -6deg;
+}
+.frame .yk-sfx {
+  animation:
+    burst 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both 1.1s,
+    rumble-word 0.18s steps(2) 1.7s 6;
+}
+@keyframes rumble-word {
+  50% {
+    translate: 3px -2px;
+  }
+}
+.yk-note {
+  position: relative;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tone-dark);
+}
+/* panel 3: the code fights back */
+.yk-3 .yk-panel {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+}
+.yk-code {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.5;
+  color: var(--paper);
+}
+.yk-code code::after {
+  content: "▍";
+  color: var(--seal);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ── finale P.S. ── */
+.finale-ps {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tone-dark);
+  max-width: 48ch;
+  rotate: -1deg;
+}
+
+@media (max-width: 1080px) {
+  .hobbies {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 24px;
+  }
+  .hobby-in {
+    min-height: 0;
+  }
+  .tickets {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ticket,
+  .ticket:nth-child(4),
+  .ticket:nth-child(5) {
+    grid-column: auto;
+  }
+}
+@media (max-width: 760px) {
+  .datafile,
+  .yonkoma {
+    grid-template-columns: 1fr;
+  }
+  .datafile-fields > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .stat-bars li {
+    grid-template-columns: 1fr 5ch;
+  }
+  .stat-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .hobbies,
+  .tickets {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* hobby doodles */
+.doodle {
+  margin-top: auto;
+  width: 100%;
+  height: clamp(90px, 16vh, 140px);
+  overflow: visible;
+  background: none !important;
+  box-shadow: none !important;
+}
+.doodle .fill-seal {
+  fill: var(--seal);
+}
+.doodle .fill-ink {
+  fill: var(--ink);
+}
+.doodle-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  fill: var(--seal);
+  stroke: none;
+}
+.doodle-route {
+  stroke-dasharray: 2 7;
+}
+.frame .doodle .ink-in {
+  stroke-dasharray: 1;
+  animation: ink-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(1s + var(--k, 0) * 110ms + var(--d, 0) * 0.3s);
+}
+.frame .doodle .pop-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-dot 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(1.2s + var(--k, 0) * 110ms + var(--d, 0) * 0.3s);
+}
+.hobby:hover .doodle-plane {
+  animation: fly 1.2s ease-in-out infinite alternate;
+}
+@keyframes fly {
+  to {
+    translate: 6px -4px;
+  }
+}
+
+/* six chapters + the pager leave no room for "Say hi" on small phones;
+   the finale is still one tap away in the chapter list */
+@media (max-width: 440px) {
+  .rail {
+    gap: 6px;
+  }
+  .rail-chapters {
+    gap: 0;
+  }
+  .rail-cta {
+    display: none;
   }
 }
