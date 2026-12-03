@@ -248,7 +248,9 @@ export const yonkoma = [
 export const postscript = "P.S. Ramen recommendations in Gurugram are also accepted as a way to say hi.";
 
 /* ── Her own work, taped into the drafts (images in src/assets/personal) ── */
-export type Piece = { img: string; title: string; caption: string };
+// size: how much of the row a piece takes (defaults to its own aspect ratio,
+// which makes every photo in a row the same height)
+export type Piece = { img: string; title: string; caption: string; size?: number };
 export type Exhibit = {
   id: string;
   title: string;
@@ -278,9 +280,9 @@ export const exhibits: Exhibit[] = [
     ed: "Ed: we print in black and white!!",
     me: "→ not this page.",
     pieces: [
-      { img: "portrait", title: "Pencil fan art", caption: "He knows nothing. She knew shading." },
-      { img: "sunset", title: "Oil pastel sunset", caption: "The real sunset was less committed." },
-      { img: "pastels", title: "Mid-mess", caption: "The pastels did not survive. The field did." },
+      { img: "portrait", title: "Pencil fan art", caption: "He knows nothing. She knew shading.", size: 0.8 },
+      { img: "pastels", title: "Mid-mess", caption: "The pastels did not survive. The field did.", size: 1.05 },
+      { img: "sunset", title: "Oil pastel sunset", caption: "The real sunset was less committed.", size: 0.85 },
     ],
   },
   {

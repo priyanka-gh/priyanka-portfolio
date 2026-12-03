@@ -524,7 +524,7 @@ export default function Home() {
                     key={pc.img}
                     className="polaroid slam"
                     data-loose
-                    style={{ "--k": i, "--r": `${[-2.2, 1.6, -1.2][i]}deg`, flexGrow: aspect } as CSSProperties}
+                    style={{ "--k": i, "--r": `${[-2.2, 1.6, -1.2][i]}deg`, flexGrow: pc.size ?? aspect } as CSSProperties}
                   >
                     <div className="polaroid-img" style={{ aspectRatio: `${img.width} / ${img.height}` }}>
                       <Art src={img} alt={`${pc.title}, by Priyanka`} sizes="(max-width: 760px) 90vw, 45vw" position="50% 50%" />
