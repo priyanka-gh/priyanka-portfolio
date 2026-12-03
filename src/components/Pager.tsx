@@ -10,6 +10,35 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 type Frame = { id: string; chapter: string; label: string };
 
 const TURN_MS = 760;
+const MIN_FIT = 0.6; // never shrink a frame below this; scroll instead
+
+/** Scale a frame down, like a slide, until it fits the space it has.
+ *  The frame is laid out in a box 1/s larger, then scaled by s, so text
+ *  reflows to the space instead of just shrinking. Phones scroll instead. */
+function fit(frame: HTMLElement) {
+  frame.style.removeProperty("scale");
+  frame.style.removeProperty("transform-origin");
+  frame.style.removeProperty("width");
+  frame.style.removeProperty("height");
+  frame.style.removeProperty("right");
+  frame.style.removeProperty("bottom");
+  // phones scroll; the cover is designed to fill the screen exactly
+  if (window.innerWidth < 900 || frame.classList.contains("frame-cover")) return;
+  const W = frame.clientWidth;
+  const H = frame.clientHeight;
+  let s = 1;
+  for (let k = 0; k < 4 && frame.scrollHeight > frame.clientHeight + 1 && s > MIN_FIT; k++) {
+    s = Math.max(MIN_FIT, (s * frame.clientHeight) / frame.scrollHeight);
+    frame.style.right = "auto";
+    frame.style.bottom = "auto";
+    frame.style.width = `${W / s}px`;
+    frame.style.height = `${H / s}px`;
+  }
+  if (s < 1) {
+    frame.style.transformOrigin = "0 0"; // shrink towards the top-left, inside the stage
+    frame.style.scale = String(s);
+  }
+}
 // a page-flip sound effect, the way manga letters it
 const FLIP_SFX = ["ペラッ", "パラッ", "ペラ"];
 
@@ -39,6 +68,7 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       const next = nodes[to];
       next.classList.add("is-active");
       next.scrollTop = 0;
+      fit(next);
 
       if (!opts.instant && !reduce && from !== to) {
         busy.current = true;
@@ -57,7 +87,7 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       setIndex(to);
       const f = frames[to];
       document.documentElement.style.setProperty("--progress", String(to / (frames.length - 1)));
-      document.querySelectorAll<HTMLAnchorElement>(".topbar-links a").forEach((a) => {
+      document.querySelectorAll<HTMLAnchorElement>(".rail-chapters a").forEach((a) => {
         a.toggleAttribute("aria-current", a.getAttribute("href") === `#${f.chapter}`);
       });
       if (location.hash !== `#${f.id}`) history.replaceState(null, "", `#${f.id}`);
@@ -79,6 +109,21 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, [frames, show]);
+
+  // refit when the window changes size, and once fonts and images settle
+  useEffect(() => {
+    const refit = () => {
+      const active = root.current?.querySelector<HTMLElement>(":scope > .frame.is-active");
+      if (active) fit(active);
+    };
+    window.addEventListener("resize", refit);
+    void document.fonts?.ready.then(refit);
+    const late = window.setTimeout(refit, 1200);
+    return () => {
+      window.removeEventListener("resize", refit);
+      window.clearTimeout(late);
+    };
+  }, [index]);
 
   // keyboard
   useEffect(() => {
@@ -111,16 +156,26 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
     if (!el) return;
     let acc = 0;
     let last = 0;
+    let scrolledAt = 0;
     const onWheel = (e: WheelEvent) => {
       const frame = (e.target as HTMLElement).closest<HTMLElement>(".frame");
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const now = performance.now();
       if (frame) {
         const atTop = frame.scrollTop <= 0;
         const atEnd = frame.scrollTop + frame.clientHeight >= frame.scrollHeight - 2;
-        if ((delta > 0 && !atEnd) || (delta < 0 && !atTop)) return; // let it scroll
+        if ((delta > 0 && !atEnd) || (delta < 0 && !atTop)) {
+          scrolledAt = now; // let it scroll
+          return;
+        }
       }
       e.preventDefault();
-      const now = performance.now();
+      // momentum from scrolling a frame must not spill over into a page turn:
+      // the page turns only on a fresh gesture after scrolling has settled
+      if (now - scrolledAt < 600) {
+        scrolledAt = now;
+        return;
+      }
       if (now - last > 180) acc = 0; // a new gesture
       last = now;
       acc += delta;
@@ -140,24 +195,15 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
     if (!el) return;
     let x = 0;
     let y = 0;
-    let startTop = 0;
-    let frame: HTMLElement | null = null;
     const start = (e: TouchEvent) => {
       x = e.touches[0].clientX;
       y = e.touches[0].clientY;
-      frame = (e.target as HTMLElement).closest(".frame");
-      startTop = frame?.scrollTop ?? 0;
     };
+    // only a clear sideways swipe turns the page; up and down always just scroll
     const end = (e: TouchEvent) => {
       const dx = e.changedTouches[0].clientX - x;
       const dy = e.changedTouches[0].clientY - y;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) return go(dx < 0 ? 1 : -1);
-      if (Math.abs(dy) > 80 && frame) {
-        const atTop = startTop <= 0;
-        const atEnd = startTop + frame.clientHeight >= frame.scrollHeight - 2;
-        if (dy < 0 && atEnd) go(1);
-        if (dy > 0 && atTop) go(-1);
-      }
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
     };
     el.addEventListener("touchstart", start, { passive: true });
     el.addEventListener("touchend", end, { passive: true });
@@ -182,11 +228,10 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
         <button type="button" className="pager-btn" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous page">
           ‹
         </button>
-        <span className="pager-count">
-          <span className="pager-label">{f.label}</span>
-          <span className="pager-num">
-            p. {index + 1} / {frames.length}
-          </span>
+        <span className="pager-count" title={f.label}>
+          <span className="pager-num">{index + 1}</span>
+          <span className="pager-of">/ {frames.length}</span>
+          <span className="sr-only">: {f.label}</span>
         </span>
         <button
           type="button"

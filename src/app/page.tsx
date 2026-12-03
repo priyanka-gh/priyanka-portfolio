@@ -69,21 +69,26 @@ export default function Home() {
         Skip to the first chapter
       </a>
 
-      <nav className="topbar" aria-label="Chapters">
-        <a href="#cover" className="topbar-brand">
-          <Hanko size={40} />
-          <span>Priyanka, vol. 1</span>
+      {/* the side rail: seal, chapters set vertically like a manga's, and "say hi" */}
+      <nav className="rail" aria-label="Chapters">
+        <a href="#cover" className="rail-brand" aria-label="Cover: Priyanka, vol. 1">
+          <Hanko size={44} />
         </a>
-        <ul className="topbar-links">
+        <ol className="rail-chapters">
           {chapters.map((c) => (
             <li key={c.id}>
-              <a href={`#${c.id}`}>
-                <span className="topbar-n">{c.n}</span> {c.title}
+              <a href={`#${c.id}`} aria-label={`Chapter ${c.n}: ${c.title}`}>
+                <span className="rail-n" aria-hidden="true">
+                  {c.n}
+                </span>
+                <span className="rail-label" aria-hidden="true">
+                  {c.title}
+                </span>
               </a>
             </li>
           ))}
-        </ul>
-        <a className="topbar-cta" href="#contact">
+        </ol>
+        <a className="rail-cta" href="#contact">
           Say hi
         </a>
       </nav>

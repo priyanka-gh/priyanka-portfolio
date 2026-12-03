@@ -20,7 +20,9 @@
 }
 
 html {
-  --bar-h: 72px; /* the top bar's height */
+  --rail-w: 76px;
+  /* the rail and the book sit side by side, centred together */
+  --left: max(0px, calc((100vw - 1200px - var(--rail-w)) / 2));
   height: 100%;
   overflow: hidden;
 }
@@ -78,60 +80,6 @@ figure {
 }
 
 /* ── Top bar ───────────────────────────────── */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 10px var(--gutter);
-  background: var(--paper);
-  border: var(--line) solid var(--ink);
-  border-top: 0;
-}
-.topbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 15px;
-  white-space: nowrap;
-}
-.topbar-links {
-  display: flex;
-  gap: 4px;
-  list-style: none;
-  margin: 0 auto 0 0;
-  padding: 0;
-}
-.topbar-links a {
-  display: block;
-  padding: 8px 10px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
-  border-bottom: 3px solid transparent;
-}
-.topbar-links a:hover {
-  border-bottom-color: var(--seal);
-}
-.topbar-n {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  margin-right: 2px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 12px;
-  border-radius: 50%;
-}
-.topbar-cta,
 .toy-btn {
   display: inline-flex;
   align-items: center;
@@ -147,15 +95,10 @@ figure {
   cursor: pointer;
   transition: translate 0.12s, box-shadow 0.12s;
 }
-.topbar-cta {
-  margin-left: auto;
-}
-.topbar-cta:hover,
 .toy-btn:hover {
   translate: -1px -1px;
   box-shadow: 5px 5px 0 var(--ink);
 }
-.topbar-cta:active,
 .toy-btn:active {
   translate: 3px 3px;
   box-shadow: 0 0 0 var(--ink);
@@ -164,11 +107,10 @@ figure {
 /* ── The book: one frame on stage at a time ── */
 .frames {
   position: fixed;
-  top: var(--bar-h);
+  top: 0;
   bottom: 0;
-  left: 50%;
-  width: min(1200px, 100%);
-  translate: -50% 0;
+  left: calc(var(--left) + var(--rail-w));
+  width: min(1200px, calc(100vw - var(--rail-w)));
   background: var(--paper);
   border-inline: var(--line) solid var(--ink);
   overflow: hidden;
@@ -181,7 +123,7 @@ figure {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: clamp(14px, 2.2vw, 28px) var(--pad-x) 84px;
+  padding: clamp(14px, 2.2vw, 28px) var(--pad-x) clamp(18px, 2.4vw, 30px);
   background: var(--paper);
   scrollbar-width: thin;
   scrollbar-color: var(--ink) transparent;
@@ -303,57 +245,6 @@ figure {
   }
 }
 
-/* page controls, like the page number in a tankobon */
-.pager {
-  position: fixed;
-  z-index: 40;
-  right: max(16px, calc((100vw - 1200px) / 2 + 18px));
-  bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  background: var(--paper);
-  border: var(--line) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.pager-btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  background: var(--ink);
-  color: var(--paper);
-  font: inherit;
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.pager-btn:hover:not(:disabled) {
-  background: var(--seal);
-}
-.pager-btn:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-.pager-count {
-  display: grid;
-  justify-items: center;
-  padding: 0 12px;
-  line-height: 1.15;
-  min-width: 132px;
-}
-.pager-label {
-  font-family: var(--font-display), sans-serif;
-  font-size: 13px;
-}
-.pager-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--tone-dark);
-}
 .pager-hint {
   position: fixed;
   z-index: 40;
@@ -421,7 +312,7 @@ figure {
   grid-template-rows: minmax(0, 1fr) auto;
   align-content: stretch;
   gap: var(--gutter) var(--gutter);
-  padding: var(--gutter) var(--gutter) 70px;
+  padding: var(--gutter);
 }
 .frame-cover .cover-title {
   display: flex;
@@ -1477,18 +1368,6 @@ figure {
 
 /* ── Entrances: each frame plays its own when it appears ── */
 /* (a frame goes from display:none to visible, which restarts these) */
-.topbar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 3px;
-  background: var(--seal);
-  transform-origin: left;
-  transform: scaleX(var(--progress, 0));
-  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-}
 
 .frame .chapter-title {
   animation: banner 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
@@ -1653,9 +1532,6 @@ figure {
 
 /* ── Responsive ────────────────────────────── */
 @media (max-width: 1080px) {
-  .topbar-links {
-    display: none;
-  }
   .arc-1,
   .arc-5 {
     grid-column: 1 / -1;
@@ -2014,9 +1890,7 @@ figure {
   padding: 6px 14px;
 }
 
-#arc.frame {
-  padding-bottom: 40px;
-}
+
 
 .frame-cover .cover-name {
   font-size: clamp(40px, 5vw, 82px);
@@ -2025,4 +1899,287 @@ figure {
 .frame .who-art {
   width: min(100%, 44vh, 470px);
   max-height: none;
+}
+
+/* ═════════ The side rail ═════════ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rail {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  left: var(--left);
+  width: var(--rail-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0 146px; /* room for the page controls below */
+  background: var(--paper);
+  border-left: var(--line) solid var(--ink);
+}
+/* reading progress runs down the rail's inner edge */
+.rail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(var(--line) * -1);
+  width: var(--line);
+  height: 100%;
+  background: var(--seal);
+  transform-origin: top;
+  transform: scaleY(var(--progress, 0));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.rail-brand {
+  display: grid;
+  transition: rotate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.rail-brand:hover {
+  rotate: -10deg;
+}
+.rail-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+/* chapter titles set vertically, the way manga letters them */
+.rail-chapters a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  writing-mode: vertical-rl;
+  text-decoration: none;
+  color: var(--tone-dark);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.rail-n {
+  writing-mode: horizontal-tb;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+}
+.rail-chapters a:hover,
+.rail-chapters a[aria-current] {
+  color: var(--ink);
+}
+.rail-chapters a[aria-current] .rail-n {
+  background: var(--seal);
+}
+.rail-chapters a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  background: var(--seal);
+}
+.rail-cta {
+  writing-mode: vertical-rl;
+  padding: 12px 8px;
+  background: var(--seal);
+  color: var(--paper);
+  border: var(--line) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s;
+}
+.rail-cta:hover {
+  translate: -1px -1px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* page controls, at the foot of the rail */
+.pager {
+  position: fixed;
+  z-index: 31;
+  left: var(--left);
+  width: var(--rail-w);
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pager-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 36px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pager-btn:hover:not(:disabled) {
+  background: var(--seal);
+}
+.pager-btn:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.pager-count {
+  display: grid;
+  justify-items: center;
+  line-height: 1.05;
+  padding: 2px 0;
+}
+.pager-num {
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+}
+.pager-of {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tone-dark);
+}
+.pager-hint {
+  left: calc(var(--left) + var(--rail-w) + min(1200px, calc(100vw - var(--rail-w))) / 2) !important;
+  bottom: 18px;
+}
+
+/* short screens: numbers only */
+@media (max-height: 760px) {
+  .rail-label {
+    display: none;
+  }
+  .rail-chapters a {
+    padding: 4px;
+  }
+}
+
+/* phones: the rail becomes a slim bar along the bottom */
+@media (max-width: 760px) {
+  html {
+    --rail-w: 0px;
+    --left: 0px;
+  }
+  .frames {
+    bottom: 58px;
+    width: 100vw;
+    border-inline: 0;
+  }
+  .rail {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 58px;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0 132px 0 10px;
+    border-left: 0;
+    border-top: var(--line) solid var(--ink);
+  }
+  .rail::after {
+    top: calc(var(--line) * -1);
+    right: auto;
+    left: 0;
+    width: 100%;
+    height: var(--line);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+  .rail-brand svg {
+    width: 36px;
+    height: 36px;
+  }
+  .rail-chapters {
+    flex-direction: row;
+    gap: 4px;
+  }
+  .rail-chapters a {
+    writing-mode: horizontal-tb;
+    padding: 4px;
+  }
+  .rail-label {
+    display: none;
+  }
+  .rail-chapters a[aria-current]::before {
+    left: 4px;
+    right: 4px;
+    top: auto;
+    bottom: -8px;
+    width: auto;
+    height: 3px;
+  }
+  .rail-cta {
+    writing-mode: horizontal-tb;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .pager {
+    left: auto;
+    right: 8px;
+    bottom: 10px;
+    width: auto;
+    flex-direction: row;
+  }
+  .pager-btn {
+    width: 36px;
+  }
+  .pager-count {
+    grid-auto-flow: column;
+    gap: 3px;
+    align-items: baseline;
+    padding: 0 6px;
+  }
+  .pager-hint {
+    left: 50% !important;
+    bottom: 70px;
+  }
+}
+
+/* the cover fills the screen; its tilted ticker may overhang, so clip it */
+.frames > .frame-cover {
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .frames > .frame-cover {
+    overflow-y: auto;
+  }
+}
+
+/* the first-visit hint sits at the top, clear of the cover's ticker */
+.pager-hint {
+  top: 14px;
+  bottom: auto !important;
+}
+@media (max-width: 760px) {
+  .pager-hint {
+    top: 10px;
+  }
 }
