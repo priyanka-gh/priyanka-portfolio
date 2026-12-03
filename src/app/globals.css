@@ -20,14 +20,15 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 76px;
-  overflow-x: clip;
+  --bar-h: 72px; /* the top bar's height */
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   margin: 0;
-  overflow-x: clip;
+  height: 100%;
+  overflow: hidden;
   color: var(--ink);
   font-family: var(--font-body), "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   font-size: 17px;
@@ -160,15 +161,223 @@ figure {
   box-shadow: 0 0 0 var(--ink);
 }
 
-/* ── The book ──────────────────────────────── */
-.book {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--gutter) clamp(16px, 3vw, 40px) 60px;
+/* ── The book: one frame on stage at a time ── */
+.frames {
+  position: fixed;
+  top: var(--bar-h);
+  bottom: 0;
+  left: 50%;
+  width: min(1200px, 100%);
+  translate: -50% 0;
   background: var(--paper);
   border-inline: var(--line) solid var(--ink);
+  overflow: hidden;
+}
+.frame {
+  --pad-x: clamp(16px, 3vw, 40px);
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 2.2vw, 28px) var(--pad-x) 84px;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+/* scoped under .frames so chapter/finale layout rules can't un-hide a frame */
+.frames > .frame {
+  display: none;
+}
+.frames > .frame.is-active,
+.frames > .frame.is-leaving {
   display: grid;
-  gap: clamp(56px, 8vw, 96px);
+  align-content: start;
+}
+.frame.chapter {
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+/* turning the page: the next frame sweeps in on a slanted, panel-cut edge */
+.frame.is-entering {
+  z-index: 3;
+  overflow: hidden;
+  animation: 0.76s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.frame.is-entering.dir-next {
+  animation-name: wipe-next;
+}
+.frame.is-entering.dir-prev {
+  animation-name: wipe-prev;
+}
+.frame.is-leaving {
+  z-index: 2;
+  overflow: hidden;
+  animation: 0.76s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.frame.is-leaving.dir-next {
+  animation-name: push-next;
+}
+.frame.is-leaving.dir-prev {
+  animation-name: push-prev;
+}
+@keyframes wipe-next {
+  from {
+    clip-path: polygon(110% 0, 140% 0, 120% 100%, 90% 100%);
+  }
+  to {
+    clip-path: polygon(-40% 0, 140% 0, 120% 100%, -60% 100%);
+  }
+}
+@keyframes wipe-prev {
+  from {
+    clip-path: polygon(-60% 0, -30% 0, -10% 100%, -40% 100%);
+  }
+  to {
+    clip-path: polygon(-60% 0, 140% 0, 160% 100%, -40% 100%);
+  }
+}
+@keyframes push-next {
+  to {
+    transform: translateX(-7%) scale(0.95);
+    filter: brightness(0.82);
+  }
+}
+@keyframes push-prev {
+  to {
+    transform: translateX(7%) scale(0.95);
+    filter: brightness(0.82);
+  }
+}
+/* a beat of speed lines and a page-flip sound effect */
+.turn-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(0 0 0 / 0.55) 0deg 0.8deg, transparent 0.8deg 6deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 28%, #000 75%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 28%, #000 75%);
+  animation: flash 0.7s ease-out both;
+}
+.turn-flash span {
+  font-family: var(--font-display), "Hiragino Sans", sans-serif;
+  font-size: clamp(56px, 9vw, 120px);
+  color: var(--paper);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--seal);
+  rotate: -10deg;
+  animation: flip-word 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes flip-word {
+  0% {
+    scale: 0.3;
+    opacity: 0;
+  }
+  35% {
+    scale: 1.15;
+    opacity: 1;
+  }
+  75% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.05;
+    opacity: 0;
+  }
+}
+
+/* page controls, like the page number in a tankobon */
+.pager {
+  position: fixed;
+  z-index: 40;
+  right: max(16px, calc((100vw - 1200px) / 2 + 18px));
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper);
+  border: var(--line) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.pager-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pager-btn:hover:not(:disabled) {
+  background: var(--seal);
+}
+.pager-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.pager-count {
+  display: grid;
+  justify-items: center;
+  padding: 0 12px;
+  line-height: 1.15;
+  min-width: 132px;
+}
+.pager-label {
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+}
+.pager-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tone-dark);
+}
+.pager-hint {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  animation: hint 2.4s ease-in-out 1.2s infinite both;
+  pointer-events: none;
+}
+@keyframes hint {
+  0%,
+  100% {
+    translate: -50% 0;
+    opacity: 1;
+  }
+  50% {
+    translate: calc(-50% + 8px) 0;
+  }
 }
 
 .panel {
@@ -202,12 +411,63 @@ figure {
   gap: clamp(24px, 4vw, 44px);
 }
 
-/* ── Cover ─────────────────────────────────── */
+/* ── Cover: a two-panel spread on one screen ── */
 .cover {
-  --slant: clamp(36px, 6vw, 72px);
-  display: grid;
-  gap: var(--gutter);
-  margin-inline: calc(clamp(16px, 3vw, 40px) * -1 + var(--gutter));
+  --slant: clamp(40px, 5vw, 80px);
+}
+.frame-cover.is-active,
+.frame-cover.is-leaving {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+  gap: var(--gutter) var(--gutter);
+  padding: var(--gutter) var(--gutter) 70px;
+}
+.frame-cover .cover-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 40px) calc(var(--slant) + 16px) clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  border-bottom: var(--line) solid var(--ink);
+  border-right: 0;
+}
+.frame-cover .cover-title::after {
+  inset: 0 0 0 auto;
+  width: var(--slant);
+  height: auto;
+}
+.frame-cover .cover-art {
+  height: auto;
+  margin-top: 0;
+  margin-left: calc(var(--slant) * -1);
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  border-top: var(--line) solid var(--ink);
+  border-left: 0;
+}
+.frame-cover .cover-art::before {
+  inset: 0 auto 0 0;
+  width: var(--slant);
+  height: auto;
+}
+.frame-cover .cover-name {
+  font-size: clamp(52px, 7.6vw, 124px);
+}
+.frame-cover .cover-role {
+  padding-right: 0;
+}
+.frame-cover .cover-stamp {
+  right: auto;
+  left: clamp(20px, 3vw, 40px);
+  bottom: clamp(16px, 2.5vw, 32px);
+}
+.frame-cover .cover-bubble {
+  left: calc(var(--slant) + clamp(12px, 2vw, 28px));
+  top: clamp(14px, 2vw, 28px);
+}
+.frame-cover .ticker {
+  grid-column: 1 / -1;
+  margin: 0 calc(var(--gutter) * -1 - 40px);
 }
 
 .cover-title {
@@ -409,7 +669,7 @@ figure {
   --tilt: -2.5deg;
   position: relative;
   z-index: 5;
-  margin: calc(clamp(56px, 8vw, 96px) * -0.55) calc(clamp(16px, 3vw, 40px) * -1 - 40px);
+  margin: 0 calc(var(--pad-x, 40px) * -1 - 40px) 6px;
   transform: rotate(var(--tilt));
   overflow: hidden;
   border-block: var(--line) solid var(--ink);
@@ -600,8 +860,8 @@ figure {
 .arc-collage {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 70px 22px;
-  padding: 18px 0 24px;
+  gap: 58px 18px;
+  padding: 18px 0 30px;
 }
 .arc-panel:hover {
   scale: 1.02;
@@ -611,18 +871,20 @@ figure {
   animation: rattle 0.35s steps(2) infinite;
 }
 .arc-in {
-  padding: clamp(56px, 6vw, 76px) clamp(20px, 2.6vw, 32px) clamp(28px, 3vw, 40px);
+  padding: clamp(46px, 4.6vw, 60px) clamp(18px, 2vw, 26px) clamp(24px, 2.4vw, 32px);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 .arc-1 {
   grid-column: 1 / 8;
+  grid-row: 1;
   --r: -1.2deg;
   --cut: polygon(0 4%, 100% 0, 99% 100%, 1% 95%);
 }
 .arc-2 {
   grid-column: 8 / 13;
+  grid-row: 1;
   --r: 1.6deg;
   --cut: polygon(5% 0, 100% 2%, 95% 100%, 0 97%);
 }
@@ -634,17 +896,20 @@ figure {
   box-shadow: 0 0 0 10px var(--paper);
 }
 .arc-3 {
-  grid-column: 1 / 7;
+  grid-column: 1 / 5;
+  grid-row: 2;
   --r: 1.2deg;
   --cut: polygon(0 0, 96% 3%, 100% 100%, 4% 97%);
 }
 .arc-4 {
-  grid-column: 7 / 13;
+  grid-column: 5 / 9;
+  grid-row: 2;
   --r: -1.6deg;
   --cut: polygon(3% 3%, 100% 0, 97% 97%, 0 100%);
 }
 .arc-5 {
-  grid-column: 2 / 13;
+  grid-column: 9 / 13;
+  grid-row: 2;
   --r: 0.7deg;
   --cut: polygon(0 7%, 100% 0, 100% 93%, 1% 100%);
 }
@@ -1197,13 +1462,11 @@ figure {
 }
 
 .footer {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 18px var(--gutter) 28px;
-  background: var(--paper);
-  border: var(--line) solid var(--ink);
-  border-top: 0;
-  font-size: 14px;
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  font-size: 13px;
   font-weight: 500;
 }
 .footer code {
@@ -1212,161 +1475,179 @@ figure {
   font-weight: 700;
 }
 
-/* ── Scroll-driven motion (progressive enhancement) ── */
-@supports (animation-timeline: view()) {
-  /* reading progress: a red ink line along the bottom of the top bar */
-  .topbar::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -3px;
-    height: 3px;
-    background: var(--seal);
-    transform-origin: left;
-    animation: progress linear both;
-    animation-timeline: scroll(root);
-  }
-  @keyframes progress {
-    from {
-      transform: scaleX(0);
-    }
-  }
+/* ── Entrances: each frame plays its own when it appears ── */
+/* (a frame goes from display:none to visible, which restarts these) */
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: var(--seal);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
 
-  /* chapter kanji stamp onto the banner */
-  .chapter-kanji {
-    animation: kanji linear both;
-    animation-timeline: view();
-    animation-range: entry 40% entry 100%;
+.frame .chapter-title {
+  animation: banner 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+.frame:nth-of-type(even) .chapter-title {
+  --from: 60px;
+}
+@keyframes banner {
+  from {
+    translate: var(--from, -60px) 0;
+    opacity: 0;
   }
-  @keyframes kanji {
-    from {
-      opacity: 0;
-      scale: 2.2;
-      rotate: -25deg;
-    }
-    70% {
-      opacity: 1;
-      scale: 0.9;
-    }
-  }
+}
 
-  /* skill chips pop in as they arrive */
-  .chips li {
-    animation: chip linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 100%;
+.frame .chapter-kanji {
+  animation: kanji 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.55s both;
+}
+@keyframes kanji {
+  from {
+    opacity: 0;
+    scale: 2.2;
+    rotate: -25deg;
   }
-  @keyframes chip {
-    from {
-      opacity: 0;
-      scale: 0.5;
-    }
-    70% {
-      scale: 1.12;
-    }
+  70% {
+    opacity: 1;
+    scale: 0.9;
   }
+}
 
-  /* dividers under the extra work items ink themselves in */
-  .extras li::before {
-    animation: draw linear both;
-    animation-timeline: --extra;
-    animation-range: entry 20% entry 100%;
+.frame .slam {
+  animation: slam 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+  animation-delay: calc(0.45s + var(--k, 0) * 110ms);
+}
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: translateY(90px) rotate(calc(var(--r, 0deg) * -5)) scale(0.88);
   }
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
-    }
+  65% {
+    opacity: 1;
+    transform: translateY(-6px) rotate(calc(var(--r, 0deg) * 1.6)) scale(1.02);
   }
+  to {
+    opacity: 1;
+    transform: rotate(var(--r, 0deg));
+  }
+}
+.arc-panel:nth-child(1) {
+  --k: 0;
+}
+.arc-panel:nth-child(2) {
+  --k: 1;
+}
+.arc-panel:nth-child(3) {
+  --k: 2;
+}
+.arc-panel:nth-child(4) {
+  --k: 3;
+}
+.arc-panel:nth-child(5) {
+  --k: 4;
+}
 
-  /* panels slam onto the page as they scroll in */
-  .slam {
-    animation: slam linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 80%;
+.frame .sfx-pop {
+  animation: burst 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(0.85s + var(--k, 0) * 110ms);
+}
+@keyframes burst {
+  from {
+    scale: 0.2;
+    opacity: 0;
   }
-  @keyframes slam {
-    from {
-      opacity: 0;
-      transform: translateY(90px) rotate(calc(var(--r, 0deg) * -5)) scale(0.88);
-    }
-    65% {
-      opacity: 1;
-      transform: translateY(-6px) rotate(calc(var(--r, 0deg) * 1.6)) scale(1.02);
-    }
-    to {
-      opacity: 1;
-      transform: rotate(var(--r, 0deg));
-    }
+  60% {
+    scale: 1.3;
+    opacity: 1;
   }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
 
-  /* sound effects burst in a beat later */
-  .sfx-pop {
-    animation: burst linear both;
-    animation-timeline: view();
-    animation-range: entry 40% entry 100%;
+.frame .chips li {
+  animation: chip 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: 0.6s;
+}
+.frame .chips li:nth-child(n + 4) {
+  animation-delay: 0.7s;
+}
+.frame .chips li:nth-child(n + 7) {
+  animation-delay: 0.8s;
+}
+@keyframes chip {
+  from {
+    opacity: 0;
+    scale: 0.5;
   }
-  @keyframes burst {
-    from {
-      scale: 0.2;
-      opacity: 0;
-    }
-    60% {
-      scale: 1.3;
-      opacity: 1;
-    }
-    to {
-      scale: 1;
-      opacity: 1;
-    }
-  }
+}
 
-  /* chapter banners swing in from alternate sides */
-  .chapter-title {
-    animation: banner linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 70%;
+.frame .extras li {
+  animation: rise 0.5s ease both;
+}
+.frame .extras li::before {
+  animation: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.extras li:nth-child(1),
+.extras li:nth-child(1)::before {
+  animation-delay: 0.4s;
+}
+.extras li:nth-child(2),
+.extras li:nth-child(2)::before {
+  animation-delay: 0.5s;
+}
+.extras li:nth-child(3),
+.extras li:nth-child(3)::before {
+  animation-delay: 0.6s;
+}
+.extras li:nth-child(4),
+.extras li:nth-child(4)::before {
+  animation-delay: 0.7s;
+}
+.extras li:nth-child(5),
+.extras li:nth-child(5)::before {
+  animation-delay: 0.8s;
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
   }
-  .chapter:nth-of-type(even) .chapter-title {
-    --from: 60px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
-  @keyframes banner {
-    from {
-      translate: var(--from, -60px) 0;
-      opacity: 0;
-    }
-  }
+}
 
-  /* the cover image drifts and zooms as you scroll past */
-  .cover-figure .art {
-    animation: drift linear both;
-    animation-timeline: view();
-    animation-range: exit 0% exit 100%;
-  }
-  @keyframes drift {
-    to {
-      transform: scale(1.12) translateY(4%);
-    }
-  }
+.frame .sheet-seal {
+  animation: stamp 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.5s both;
+}
 
-  /* the seal stamps down when the profile arrives */
-  .sheet-seal {
-    animation: stamp linear both;
-    animation-timeline: view();
-    animation-range: entry 20% entry 90%;
+.frame .step {
+  animation: climb 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(0.4s + var(--i) * 120ms);
+}
+@keyframes climb {
+  from {
+    opacity: 0;
+    translate: -30px 30px;
   }
+}
 
-  /* stairs climb one at a time */
-  .step {
-    animation: climb linear both;
-    animation-timeline: view();
-    animation-range: entry 10% entry 70%;
-  }
-  @keyframes climb {
-    from {
-      opacity: 0;
-      translate: -30px 30px;
-    }
+/* the cover art breathes slowly while you're on it */
+.frame-cover .cover-figure .art {
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: scale(1.07) translate(-1%, -1.5%);
   }
 }
 
@@ -1508,4 +1789,240 @@ figure {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ── Fitting each frame on one screen ── */
+.frame .chapter-title {
+  padding: clamp(16px, 2.4vw, 28px) clamp(20px, 3.5vw, 44px);
+}
+.frame .chapter-title h2 {
+  font-size: clamp(30px, 4.6vw, 60px);
+}
+.frame .arc-panel h3 {
+  font-size: clamp(19px, 1.8vw, 24px);
+}
+.frame .arc-panel p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.frame .stat strong {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.frame-ultimate .toy {
+  width: min(960px, 100%);
+  margin: clamp(8px, 3vh, 40px) auto 0;
+  grid-template-columns: 1.3fr 1fr;
+}
+.frame-ultimate .toy-stage {
+  aspect-ratio: 16 / 9;
+}
+.frame.finale.is-active,
+.frame.finale.is-leaving {
+  align-content: center;
+}
+.frame.finale .finale-art {
+  max-height: 62vh;
+}
+
+@media (max-width: 1080px) {
+  .arc-1,
+  .arc-2 {
+    grid-row: auto;
+  }
+  .arc-3,
+  .arc-4,
+  .arc-5 {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .frame-cover.is-active,
+  .frame-cover.is-leaving {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .frame-cover .cover-title {
+    clip-path: none;
+    border: var(--line) solid var(--ink);
+    padding: 20px;
+  }
+  .frame-cover .cover-title::after,
+  .frame-cover .cover-art::before {
+    display: none;
+  }
+  .frame-cover .cover-art {
+    margin-left: 0;
+    clip-path: none;
+    border: var(--line) solid var(--ink);
+    padding-top: 0;
+  }
+  .frame-cover .cover-stamp {
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+  }
+  .frame-ultimate .toy {
+    grid-template-columns: 1fr;
+  }
+  .pager-count {
+    min-width: 96px;
+  }
+  .pager-label {
+    display: none;
+  }
+}
+
+/* ── per-frame fit ── */
+.frame-cover.is-active,
+.frame-cover.is-leaving {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+.frame-cover .cover-name {
+  font-size: clamp(44px, 5.6vw, 92px);
+  white-space: nowrap;
+}
+.frame-cover .cover-stamp {
+  left: auto;
+  right: calc(var(--slant) + 14px);
+  bottom: clamp(14px, 2vw, 26px);
+}
+.frame-cover .cover-role {
+  max-width: 22ch;
+}
+
+.frame .who-layout {
+  grid-template-columns: 1.45fr 0.85fr;
+  align-items: start;
+}
+.frame .narration {
+  font-size: clamp(19px, 1.9vw, 25px);
+}
+.frame .who-p {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.frame .who-art {
+  max-height: min(56vh, 520px);
+  width: auto;
+  justify-self: center;
+}
+
+/* four achievements in a 2×2 */
+.frame .arc-1 {
+  grid-column: 1 / 7;
+  grid-row: 1;
+}
+.frame .arc-2 {
+  grid-column: 7 / 13;
+  grid-row: 1;
+}
+.frame .arc-3 {
+  grid-column: 1 / 7;
+  grid-row: 2;
+}
+.frame .arc-4 {
+  grid-column: 7 / 13;
+  grid-row: 2;
+}
+.frame .arc-collage-more .arc-5 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.frame .arc-collage-more {
+  padding-bottom: 36px;
+}
+
+.frame .sheet-stats > div {
+  padding: 7px 0;
+}
+.frame .moves {
+  padding: 5px 0;
+}
+.frame .sheet-stats {
+  margin-bottom: 18px;
+}
+.frame .moves-title {
+  margin-bottom: 8px;
+}
+.frame .sheet-seal svg {
+  width: 112px;
+  height: 112px;
+}
+.frame .css-awesome {
+  margin-top: 14px;
+  font-size: 24px;
+}
+
+@media (max-width: 760px) {
+  .frame .who-layout {
+    grid-template-columns: 1fr;
+  }
+  .frame .arc-1,
+  .frame .arc-2,
+  .frame .arc-3,
+  .frame .arc-4 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .frame-cover .cover-name {
+    white-space: normal;
+  }
+}
+
+/* compact banners and panels, so a chapter fits one screen */
+.frames .chapter-title {
+  padding: clamp(10px, 1.6vw, 18px) clamp(18px, 3vw, 36px);
+  column-gap: 18px;
+}
+.frames .chapter-title h2 {
+  font-size: clamp(28px, 3.8vw, 50px);
+}
+.frames .chapter-kanji {
+  font-size: clamp(16px, 1.8vw, 22px);
+  padding: 8px 6px;
+}
+.frames .chapter-no {
+  font-size: 14px;
+}
+.frames .frame.chapter {
+  gap: clamp(12px, 1.8vw, 20px);
+}
+.frames .arc-collage {
+  gap: 50px 22px;
+  padding-top: 14px;
+}
+.frames .arc-in {
+  padding: 42px 22px 22px;
+  gap: 8px;
+}
+.frames .arc-panel p {
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.frames .stat {
+  padding-top: 8px;
+}
+.frames .stat strong {
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+.frames .sfx {
+  font-size: clamp(28px, 3.4vw, 46px);
+}
+.frames .aside {
+  font-size: 13px;
+  padding: 6px 14px;
+}
+
+#arc.frame {
+  padding-bottom: 40px;
+}
+
+.frame-cover .cover-name {
+  font-size: clamp(40px, 5vw, 82px);
+}
+/* size the portrait from the screen height, keeping its proportions */
+.frame .who-art {
+  width: min(100%, 44vh, 470px);
+  max-height: none;
 }

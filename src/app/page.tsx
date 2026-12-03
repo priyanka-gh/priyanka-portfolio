@@ -7,6 +7,7 @@ import { CenterTheDiv } from "@/components/CenterTheDiv";
 import { CountUp } from "@/components/CountUp";
 import { Hanko } from "@/components/Hanko";
 import { Ink } from "@/components/Ink";
+import { Pager } from "@/components/Pager";
 import { SpeechBubble } from "@/components/SpeechBubble";
 import { Ticker } from "@/components/Ticker";
 import { Typewriter } from "@/components/Typewriter";
@@ -32,28 +33,44 @@ const chapters = [
   { id: "origin", n: 5, kanji: "第5話", title: "Origin story" },
 ] as const;
 
-function ChapterTitle({ id }: { id: (typeof chapters)[number]["id"] }) {
+function ChapterTitle({ id, title, note }: { id: (typeof chapters)[number]["id"]; title?: string; note?: string }) {
   const c = chapters.find((ch) => ch.id === id)!;
   return (
     <header className="chapter-title">
       <span className="chapter-kanji" aria-hidden="true">
         {c.kanji}
       </span>
-      <p className="chapter-no">Chapter {c.n}</p>
-      <h2 id={`${id}-title`}>{c.title}</h2>
+      <p className="chapter-no">
+        Chapter {c.n}
+        {note ? `, ${note}` : ""}
+      </p>
+      <h2>{title ?? c.title}</h2>
     </header>
   );
 }
+
+// the frames, in reading order; each one fills the screen
+const FRAMES = [
+  { id: "cover", chapter: "cover", label: "Cover" },
+  { id: "who", chapter: "who", label: "Who am I?" },
+  { id: "arc", chapter: "arc", label: "The Tartan arc" },
+  { id: "arc-more", chapter: "arc", label: "Also in this arc" },
+  { id: "quest", chapter: "quest", label: "Side quest" },
+  { id: "sheet", chapter: "sheet", label: "Character profile" },
+  { id: "ultimate", chapter: "sheet", label: "Ultimate move" },
+  { id: "origin", chapter: "origin", label: "Origin story" },
+  { id: "contact", chapter: "contact", label: "To be continued" },
+];
 
 export default function Home() {
   return (
     <>
       <a className="skip" href="#who">
-        Skip to content
+        Skip to the first chapter
       </a>
 
       <nav className="topbar" aria-label="Chapters">
-        <a href="#top" className="topbar-brand">
+        <a href="#cover" className="topbar-brand">
           <Hanko size={40} />
           <span>Priyanka, vol. 1</span>
         </a>
@@ -71,9 +88,9 @@ export default function Home() {
         </a>
       </nav>
 
-      <main className="book" id="top">
+      <Pager frames={FRAMES}>
         {/* ── Cover ── */}
-        <section className="cover" aria-label="Cover">
+        <section className="frame frame-cover cover" id="cover" aria-label="Cover">
           <div className="panel cover-title">
             <p className="cover-kana" lang="ja">
               {profile.katakana}
@@ -110,12 +127,11 @@ export default function Home() {
               カタカタ
             </span>
           </div>
+          <Ticker items={tickerJokes} />
         </section>
 
-        <Ticker items={tickerJokes} />
-
         {/* ── Chapter 1 ── */}
-        <section id="who" className="chapter" aria-labelledby="who-title">
+        <section id="who" className="frame chapter" aria-label="Chapter 1: Who am I?">
           <ChapterTitle id="who" />
           <div className="who-layout">
             <div className="who-text">
@@ -147,11 +163,10 @@ export default function Home() {
         </section>
 
         {/* ── Chapter 2 ── */}
-        <section id="arc" className="chapter" aria-labelledby="arc-title">
-          <ChapterTitle id="arc" />
-          <p className="arc-dates">Software Engineer from Sep 2024, Senior Software Engineer since Apr 2026</p>
+        <section id="arc" className="frame chapter" aria-label="Chapter 2: The Tartan arc">
+          <ChapterTitle id="arc" note="Software Engineer from Sep 2024, Senior since Apr 2026" />
           <div className="arc-collage">
-            {tartanArc.map((p, i) => (
+            {tartanArc.slice(0, 4).map((p, i) => (
               <article key={p.title} className={`shape slam arc-panel arc-${i + 1}`}>
                 <Ink className="arc-in">
                   <h3>{p.title}</h3>
@@ -170,7 +185,30 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </section>
 
+        <section id="arc-more" className="frame chapter" aria-label="Chapter 2, continued: also in this arc">
+          <ChapterTitle id="arc" title="Also in this arc" note="continued" />
+          <div className="arc-collage arc-collage-more">
+            {tartanArc.slice(4).map((p, i) => (
+              <article key={p.title} className={`shape slam arc-panel arc-${i + 5}`}>
+                <Ink className="arc-in">
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  {p.stat && (
+                    <p className="stat">
+                      <CountUp value={p.stat.value} />
+                      <span>{p.stat.label}</span>
+                    </p>
+                  )}
+                </Ink>
+                <span className="sfx sfx-pop" aria-hidden="true">
+                  {p.sfx}
+                </span>
+                {p.aside && <p className="aside">{p.aside}</p>}
+              </article>
+            ))}
+          </div>
           <ul className="extras">
             {tartanExtras.map((x) => (
               <li key={x.title}>
@@ -182,7 +220,7 @@ export default function Home() {
         </section>
 
         {/* ── Chapter 3 ── */}
-        <section id="quest" className="chapter" aria-labelledby="quest-title">
+        <section id="quest" className="frame chapter" aria-label="Chapter 3: Side quest">
           <ChapterTitle id="quest" />
           <div className="quest-layout">
             <div className="quest-text">
@@ -222,10 +260,8 @@ export default function Home() {
           </div>
         </section>
 
-        <Ticker items={menace} tone="menace" reverse />
-
         {/* ── Chapter 4 ── */}
-        <section id="sheet" className="chapter" aria-labelledby="sheet-title">
+        <section id="sheet" className="frame chapter" aria-label="Chapter 4: Character profile">
           <ChapterTitle id="sheet" />
           <div className="sheet-layout">
             <div className="sheet-id">
@@ -260,14 +296,18 @@ export default function Home() {
                   </ul>
                 </div>
               ))}
-              <h3 className="moves-title ultimate">Ultimate move: centering a div</h3>
-              <CenterTheDiv />
             </div>
           </div>
         </section>
 
+        <section id="ultimate" className="frame chapter frame-ultimate" aria-label="Chapter 4, continued: ultimate move">
+          <Ticker items={menace} tone="menace" reverse />
+          <ChapterTitle id="sheet" title="Ultimate move: centering a div" note="continued" />
+          <CenterTheDiv />
+        </section>
+
         {/* ── Chapter 5 ── */}
-        <section id="origin" className="chapter" aria-labelledby="origin-title">
+        <section id="origin" className="frame chapter" aria-label="Chapter 5: Origin story">
           <ChapterTitle id="origin" />
           <ol className="stairs">
             {origin.map((o, idx) => (
@@ -281,7 +321,7 @@ export default function Home() {
         </section>
 
         {/* ── Finale ── */}
-        <section id="contact" className="finale" aria-labelledby="contact-title">
+        <section id="contact" className="frame finale" aria-labelledby="contact-title">
           <div className="finale-text">
             <h2 id="contact-title">
               To be{" "}
@@ -331,14 +371,11 @@ export default function Home() {
               つづく
             </p>
           </figure>
+          <p className="footer">
+            © {profile.year} {profile.name}. Built with Next.js and exactly one <code>!important</code>.
+          </p>
         </section>
-      </main>
-
-      <footer className="footer">
-        <p>
-          © {profile.year} {profile.name}. Built with Next.js and exactly one <code>!important</code>.
-        </p>
-      </footer>
+      </Pager>
     </>
   );
 }
