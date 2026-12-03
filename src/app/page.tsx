@@ -9,6 +9,7 @@ import { Hanko } from "@/components/Hanko";
 import { Ink } from "@/components/Ink";
 import { Doodle } from "@/components/Doodle";
 import { Mandala } from "@/components/Mandala";
+import { Sketchbook } from "@/components/Sketchbook";
 import { Pager } from "@/components/Pager";
 import { SpeechBubble } from "@/components/SpeechBubble";
 import { Ticker } from "@/components/Ticker";
@@ -69,10 +70,11 @@ const FRAMES = [
   { id: "sheet", chapter: "sheet", label: "Character profile" },
   { id: "ultimate", chapter: "sheet", label: "Ultimate move" },
   { id: "origin", chapter: "origin", label: "Origin story" },
-  { id: "extras", chapter: "extras", label: "Character data file" },
-  { id: "off-clock", chapter: "extras", label: "Off the clock" },
-  { id: "watchlist", chapter: "extras", label: "The watchlist" },
-  { id: "yonkoma", chapter: "extras", label: "How I got into coding" },
+  { id: "extras", chapter: "extras", label: "Her sketchbook", mood: "sketch" as const },
+  { id: "data-file", chapter: "extras", label: "Character data file", mood: "sketch" as const },
+  { id: "off-clock", chapter: "extras", label: "Off the clock", mood: "sketch" as const },
+  { id: "watchlist", chapter: "extras", label: "The watchlist", mood: "sketch" as const },
+  { id: "yonkoma", chapter: "extras", label: "How I got into coding", mood: "sketch" as const },
   { id: "contact", chapter: "contact", label: "To be continued" },
 ];
 
@@ -113,6 +115,13 @@ export default function Home() {
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" />
           <feDisplacementMap in="SourceGraphic" scale="22" />
         </filter>
+        {/* line boil: three slightly different wobbles, cycled, like hand-drawn animation */}
+        {[3, 11, 23].map((seed, i) => (
+          <filter key={seed} id={`boil-${i}`}>
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed={seed} />
+            <feDisplacementMap in="SourceGraphic" scale="3.2" />
+          </filter>
+        ))}
       </svg>
       <Pager frames={FRAMES}>
         {/* ── Cover ── */}
@@ -359,8 +368,45 @@ export default function Home() {
         </section>
 
         {/* ── Chapter 6: Extras (番外編) ── */}
-        <section id="extras" className="frame chapter frame-personal frame-datafile" aria-label="Extras: character data file">
+        <section id="extras" className="frame frame-sketchcover" aria-label="Bonus chapter: her sketchbook">
+          <div className="sb-desk">
+            <div className="sb-book">
+              <div className="sb-cover">
+                <div className="sb-label">
+                  <span className="sb-kanji" lang="ja">
+                    番外編
+                  </span>
+                  <h2>Sketchbook</h2>
+                  <p>Property of Priyanka. Mostly mandalas. Not on the résumé.</p>
+                </div>
+                <p className="sb-private">
+                  PRIVATE <small>(ok fine, you can look)</small>
+                </p>
+                <span className="sb-sticker sb-sticker-1" aria-hidden="true">
+                  <Doodle i={2} />
+                </span>
+                <span className="sb-sticker sb-sticker-2" aria-hidden="true">
+                  <Doodle i={3} />
+                </span>
+                <span className="sb-sticker sb-sticker-3" aria-hidden="true" lang="ja">
+                  ラーメン
+                </span>
+              </div>
+              <span className="sb-band" aria-hidden="true" />
+            </div>
+            <span className="sb-pencil" aria-hidden="true" />
+          </div>
+          <a className="sb-open" href="#data-file">
+            Snap the band, open it →
+          </a>
+        </section>
+
+        <section id="data-file" className="frame chapter frame-personal frame-datafile" aria-label="Extras: character data file">
+          <Sketchbook />
           <ChapterTitle id="extras" title="Character data file" />
+          <p className="margin-note" aria-hidden="true">
+            psst. it&apos;s a sketchbook. doodle in the margins ✎
+          </p>
           <div className="datafile">
             <div className="datafile-art">
               <Mandala />
@@ -394,12 +440,17 @@ export default function Home() {
         </section>
 
         <section id="off-clock" className="frame chapter frame-personal" aria-label="Extras: off the clock">
+          <Sketchbook />
           <ChapterTitle id="extras" title="Off the clock" />
+          <p className="margin-note" aria-hidden="true">
+            none of these are glued down. go on, move them →
+          </p>
           <div className="hobbies">
             {offTheClock.map((h, i) => (
               <article
                 key={h.title}
                 className={`shape slam hobby hobby-${i + 1}`}
+                data-loose
                 style={{ "--k": i, "--r": `${[-1.4, 1.2, -0.8, 1.6][i]}deg` } as CSSProperties}
               >
                 <Ink className="hobby-in">
@@ -420,12 +471,17 @@ export default function Home() {
         </section>
 
         <section id="watchlist" className="frame chapter frame-personal" aria-label="Extras: the watchlist">
+          <Sketchbook />
           <ChapterTitle id="extras" title="The watchlist" note="rewatch counts classified" />
+          <p className="margin-note" aria-hidden="true">
+            sort them by how hard you cried
+          </p>
           <ul className="tickets">
             {watchlist.map((w, i) => (
               <li
                 key={w.title}
                 className="ticket slam"
+                data-loose
                 style={{ "--k": i, "--r": `${[-3, 2, -1.5, 2.5, -2][i]}deg` } as CSSProperties}
               >
                 <span className="ticket-kind">{w.kind}</span>
@@ -440,7 +496,11 @@ export default function Home() {
         </section>
 
         <section id="yonkoma" className="frame chapter frame-personal" aria-label="Extras: how I got into coding, a four-panel comic">
+          <Sketchbook />
           <ChapterTitle id="extras" title="How I got into coding" note="a four-panel comic" />
+          <p className="margin-note" aria-hidden="true">
+            drawn at 2 a.m. it shows.
+          </p>
           <ol className="yonkoma">
             {yonkoma.map((y, i) => (
               <li key={y.caption} className={`yk yk-${i + 1} slam`} style={{ "--k": i * 2 } as CSSProperties}>

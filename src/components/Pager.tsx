@@ -7,7 +7,8 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
-type Frame = { id: string; chapter: string; label: string };
+// mood "sketch": a page of her sketchbook, which turns and sounds different
+type Frame = { id: string; chapter: string; label: string; mood?: "sketch" };
 
 const TURN_MS = 760;
 const MIN_FIT = 0.6; // never shrink a frame below this; scroll instead
@@ -41,6 +42,8 @@ function fit(frame: HTMLElement) {
 }
 // a page-flip sound effect, the way manga letters it
 const FLIP_SFX = ["ペラッ", "パラッ", "ペラ"];
+// and the softer sound of a sketchbook page
+const SKETCH_SFX = ["シャッ", "サッ", "パサ"];
 
 export function Pager({ frames, children }: { frames: Frame[]; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -60,20 +63,24 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const dir = to > from ? "next" : "prev";
 
+      const turning = !opts.instant && !reduce && from !== to;
       nodes.forEach((n, i) => {
         n.classList.remove("is-active", "is-leaving", "is-entering", "dir-next", "dir-prev");
+        // the old page is marked leaving in the same breath, before anything
+        // measures layout: otherwise it is display: none for an instant and
+        // its entrance animations replay on the way out
+        if (turning && i === from) n.classList.add("is-leaving", `dir-${dir}`);
         n.toggleAttribute("inert", i !== to);
         n.setAttribute("aria-hidden", String(i !== to));
       });
       const next = nodes[to];
       next.classList.add("is-active");
       next.scrollTop = 0;
+      const prev = nodes[from];
       fit(next);
 
-      if (!opts.instant && !reduce && from !== to) {
+      if (turning) {
         busy.current = true;
-        const prev = nodes[from];
-        prev.classList.add("is-leaving", `dir-${dir}`);
         next.classList.add("is-entering", `dir-${dir}`);
         setTurn((t) => t + 1);
         window.setTimeout(() => {
@@ -89,6 +96,7 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       document.documentElement.style.setProperty("--progress", String(to / (frames.length - 1)));
       // lets the whole page (rail, margins) change mood with the chapter
       document.documentElement.dataset.chapter = f.chapter;
+      document.documentElement.dataset.mood = f.mood ?? "print";
       document.querySelectorAll<HTMLAnchorElement>(".rail-chapters a").forEach((a) => {
         a.toggleAttribute("aria-current", a.getAttribute("href") === `#${f.chapter}`);
       });
@@ -249,8 +257,10 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       <main className="book frames" id="main" ref={root} aria-roledescription="manga" aria-live="polite">
         {children}
         {turn > 0 && (
-          <div className="turn-flash" key={turn} aria-hidden="true">
-            <span lang="ja">{FLIP_SFX[turn % FLIP_SFX.length]}</span>
+          <div className={f.mood === "sketch" ? "turn-flash is-sketch" : "turn-flash"} key={turn} aria-hidden="true">
+            <span lang="ja">
+              {f.mood === "sketch" ? SKETCH_SFX[turn % SKETCH_SFX.length] : FLIP_SFX[turn % FLIP_SFX.length]}
+            </span>
           </div>
         )}
       </main>

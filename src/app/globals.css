@@ -3348,3 +3348,526 @@ html[data-chapter="extras"] .pager {
   width: 78px;
   rotate: -34deg;
 }
+
+/* ══ The sketchbook behaves differently, too ═════════ */
+
+/* ── the cover: a closed sketchbook on the desk ── */
+.frames > .frame-sketchcover {
+  background:
+    repeating-linear-gradient(-45deg, #36322c14 0 1px, transparent 1px 7px),
+    #ece2cc;
+  overflow: hidden;
+}
+.frames > .frame-sketchcover.is-active,
+.frames > .frame-sketchcover.is-leaving {
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+}
+.sb-desk {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.sb-book {
+  position: relative;
+  width: min(440px, 70vw, 52vh);
+  aspect-ratio: 3 / 4;
+  rotate: -3deg;
+  /* the stack of pages under the cover */
+  box-shadow:
+    3px 3px 0 #f8f2e4,
+    4px 4px 0 #b9ad95,
+    7px 7px 0 #f8f2e4,
+    8px 8px 0 #b9ad95,
+    11px 11px 0 #f8f2e4,
+    12px 12px 0 #b9ad95,
+    26px 30px 40px #36322c40;
+  border-radius: 4px 10px 10px 4px;
+  transition: rotate 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.sb-book:hover {
+  rotate: -1.5deg;
+}
+.sb-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 4px 10px 10px 4px;
+  /* kraft board, with fibres */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #cfab74, #b98f57);
+  box-shadow: inset 0 0 0 2px #00000014, inset 10px 0 18px -10px #0000004d;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+/* spiral rings down the spine */
+.sb-cover::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -9px;
+  width: 22px;
+  background:
+    radial-gradient(circle at 15px 50%, #36322c 0 3.5px, transparent 4px) 0 0 / 22px 26px repeat-y,
+    radial-gradient(ellipse 10px 3px at 7px 50%, #7d776c 0 100%, transparent) 0 -3px / 22px 26px repeat-y;
+}
+.sb-label {
+  position: absolute;
+  top: 16%;
+  left: 14%;
+  right: 12%;
+  padding: 18px 20px 16px;
+  background: var(--paper, #f8f2e4);
+  background: #f8f2e4;
+  color: #36322c;
+  box-shadow: 0 2px 4px #0000002e;
+  rotate: 1.5deg;
+}
+.sb-label::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  translate: -50% 0;
+  width: 96px;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, #9dbbe8a6 0 7px, #e4edf9b3 7px 14px);
+  rotate: -3deg;
+}
+.sb-kanji {
+  float: right;
+  writing-mode: vertical-rl;
+  font-family: var(--font-hand), sans-serif;
+  color: #4c6fbf;
+  border: 2px solid #4c6fbf;
+  border-radius: 46% 54% 50% 50% / 8% 10% 9% 7%;
+  padding: 6px 3px;
+  font-size: 15px;
+  line-height: 1;
+}
+.sb-label h2 {
+  font-family: var(--font-hand), sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vh, 46px);
+  line-height: 1.05;
+}
+.sb-label p {
+  margin-top: 8px;
+  font-family: var(--font-pencil), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sb-private {
+  position: absolute;
+  left: 16%;
+  bottom: 12%;
+  font-family: var(--font-hand), sans-serif;
+  font-size: clamp(22px, 3vh, 30px);
+  color: #8a2f22;
+  rotate: -6deg;
+  line-height: 1.1;
+}
+.sb-private small {
+  display: block;
+  font-family: var(--font-pencil), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #36322c;
+}
+.sb-sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8f2e4;
+  box-shadow: 0 2px 3px #00000038;
+}
+.sb-sticker .doodle {
+  height: auto;
+  width: 120%;
+}
+.sb-sticker-1 {
+  width: 92px;
+  height: 92px;
+  right: 9%;
+  top: 52%;
+  rotate: 12deg;
+}
+.sb-sticker-2 {
+  width: 84px;
+  height: 64px;
+  border-radius: 10px;
+  left: 14%;
+  top: 56%;
+  rotate: -8deg;
+  background: #e4edf9;
+}
+.sb-sticker-3 {
+  width: 74px;
+  height: 74px;
+  right: 22%;
+  bottom: 7%;
+  background: #f1b9a3;
+  font-family: var(--font-hand), sans-serif;
+  font-size: 15px;
+  color: #36322c;
+  rotate: -14deg;
+}
+/* the elastic band, holding it shut */
+.sb-band {
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  bottom: -8px;
+  right: 13%;
+  width: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #26231f, #4a453d 45%, #26231f);
+  box-shadow: 2px 0 3px #0000004d;
+  transform-origin: 50% 0;
+}
+.sb-book:hover .sb-band {
+  animation: band-twang 0.5s ease-in-out;
+}
+@keyframes band-twang {
+  30% {
+    translate: 5px 0;
+  }
+  60% {
+    translate: -3px 0;
+  }
+}
+/* a pencil lying beside it */
+.sb-pencil {
+  position: absolute;
+  right: calc(50% - min(440px, 70vw, 52vh) / 2 - 90px);
+  top: 18%;
+  width: 18px;
+  height: min(380px, 44vh);
+  rotate: 16deg;
+  border-radius: 3px;
+  background:
+    linear-gradient(#36322c, #36322c) top / 6px 18px no-repeat,
+    linear-gradient(#e9cfa3, #e9cfa3) top / 100% 46px no-repeat,
+    linear-gradient(#e9a29a, #e9a29a) bottom / 100% 26px no-repeat,
+    linear-gradient(#9aa0a6, #9aa0a6) calc(100% - 0px) calc(100% - 26px) / 100% 10px no-repeat,
+    linear-gradient(90deg, #f2c94c, #f6d86b 50%, #e0b43a);
+  clip-path: polygon(50% 0, 100% 46px, 100% 100%, 0 100%, 0 46px);
+  box-shadow: 6px 10px 12px #0000002e;
+}
+.sb-open {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-hand), sans-serif;
+  font-size: 22px;
+  color: #36322c;
+  text-decoration: none;
+  padding: 6px 16px;
+  background: #f8f2e4;
+  border: 2.5px solid #36322c;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  rotate: -1.5deg;
+  transition: rotate 0.2s, translate 0.2s;
+}
+.sb-open:hover {
+  rotate: 1deg;
+  translate: 4px 0;
+}
+.sb-open:focus-visible {
+  outline: 3px dashed #4c6fbf;
+  outline-offset: 4px;
+}
+.frame .sb-book {
+  animation: sb-drop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both 0.25s;
+}
+@keyframes sb-drop {
+  from {
+    opacity: 0;
+    translate: 0 -60px;
+    rotate: -10deg;
+  }
+}
+.frame .sb-pencil {
+  animation: sb-roll 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) both 0.6s;
+}
+@keyframes sb-roll {
+  from {
+    opacity: 0;
+    translate: 80px 0;
+    rotate: 60deg;
+  }
+}
+
+/* opening it: the band snaps off, the cover swings open, the first page is underneath */
+.frames > .frame-sketchcover.is-leaving.dir-next {
+  z-index: 4;
+  animation: sb-desk-out 0.76s ease-in both;
+  overflow: visible;
+}
+@keyframes sb-desk-out {
+  0%,
+  55% {
+    background-color: #ece2cc;
+  }
+  100% {
+    background: transparent;
+  }
+}
+.frame-sketchcover.is-leaving.dir-next .sb-band {
+  animation: band-snap 0.22s ease-in both;
+}
+@keyframes band-snap {
+  to {
+    translate: 90px -30px;
+    rotate: 30deg;
+    opacity: 0;
+  }
+}
+.frame-sketchcover.is-leaving.dir-next .sb-cover {
+  animation: cover-open 0.7s cubic-bezier(0.45, 0, 0.3, 1) 0.1s both;
+}
+@keyframes cover-open {
+  to {
+    transform: perspective(1600px) rotateY(-165deg);
+  }
+}
+.frame-sketchcover.is-leaving.dir-next .sb-open,
+.frame-sketchcover.is-leaving.dir-next .sb-pencil {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.frame-sketchcover.is-leaving.dir-next + .frame.is-entering.dir-next {
+  animation: sb-page-reveal 0.76s cubic-bezier(0.55, 0, 0.35, 1) both;
+}
+@keyframes sb-page-reveal {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── turning sketchbook pages: they flip on the spiral, not wipe ── */
+.frames > .frame-personal.is-leaving.dir-next {
+  z-index: 4;
+  transform-origin: left center;
+  animation: page-flip-away 0.76s cubic-bezier(0.55, 0, 0.35, 1) both;
+}
+.frames > .frame-personal.is-entering.dir-next {
+  animation: page-under 0.76s cubic-bezier(0.55, 0, 0.35, 1) both;
+}
+.frames > .frame-personal.is-entering.dir-prev {
+  z-index: 4;
+  transform-origin: left center;
+  animation: page-flip-back 0.76s cubic-bezier(0.55, 0, 0.35, 1) both;
+}
+.frames > .frame-personal.is-leaving.dir-prev {
+  animation: page-under 0.76s cubic-bezier(0.55, 0, 0.35, 1) both;
+}
+@keyframes page-flip-away {
+  0% {
+    transform: perspective(2600px) rotateY(0);
+    box-shadow: 0 0 0 #0000;
+  }
+  100% {
+    transform: perspective(2600px) rotateY(-100deg);
+    box-shadow: -30px 0 60px #0006;
+    filter: brightness(0.75);
+  }
+}
+@keyframes page-flip-back {
+  0% {
+    transform: perspective(2600px) rotateY(-100deg);
+    filter: brightness(0.75);
+  }
+  100% {
+    transform: perspective(2600px) rotateY(0);
+  }
+}
+@keyframes page-under {
+  from {
+    filter: brightness(0.82);
+  }
+}
+/* the turn sound is a soft pencil-and-paper シャッ, not speed lines */
+.turn-flash.is-sketch {
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  place-items: end start;
+  padding: 0 0 8% 10%;
+}
+.turn-flash.is-sketch span {
+  font-family: var(--font-hand), "Hiragino Sans", sans-serif;
+  font-size: clamp(40px, 6vw, 80px);
+  color: #36322c;
+  -webkit-text-stroke: 0;
+  text-shadow: 3px 3px 0 #9dbbe8;
+  opacity: 0.85;
+  rotate: -6deg;
+}
+
+/* ── things get drawn in, not slammed in ── */
+.frame.frame-personal .slam {
+  animation-name: sketch-in;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@keyframes sketch-in {
+  from {
+    opacity: 0.35;
+    clip-path: inset(-60px 100% -60px -60px);
+    transform: rotate(var(--r, 0deg)) translateY(6px);
+    filter: grayscale(1) contrast(0.6);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-60px -60px -60px -60px);
+    transform: rotate(var(--r, 0deg));
+  }
+}
+.frame.frame-personal .sfx-pop {
+  animation-name: write-on;
+  animation-duration: 0.7s;
+  animation-timing-function: steps(9, end);
+}
+@keyframes write-on {
+  from {
+    clip-path: inset(-20px 100% -20px -20px);
+  }
+  to {
+    clip-path: inset(-20px -20px -20px -20px);
+  }
+}
+.frame.frame-personal .chapter-title {
+  animation: wash-in 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both 0.15s;
+}
+@keyframes wash-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(-20px -20px -20px -20px);
+    opacity: 1;
+  }
+}
+
+/* ── line boil: drawings never quite sit still ── */
+.frame-personal .doodle,
+.frame-personal .mandala svg,
+.frame-personal .hobby-n,
+.frame-personal .margin-note,
+.frame-sketchcover .sb-sticker .doodle {
+  animation: boil 0.42s steps(1) infinite;
+}
+@keyframes boil {
+  0% {
+    filter: url(#boil-0);
+  }
+  33% {
+    filter: url(#boil-1);
+  }
+  66% {
+    filter: url(#boil-2);
+  }
+}
+
+/* ── doodling in the margins ── */
+.frames > .frame-personal {
+  isolation: isolate;
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25 L5 19 L21 3 L25 7 L9 23 Z' fill='%23f2c94c' stroke='%2336322c' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 25 L5 19 L9 23 Z' fill='%23e9cfa3' stroke='%2336322c' stroke-width='1.2'/%3E%3Cpath d='M3 25 L4 22 L6 24 Z' fill='%2336322c'/%3E%3Cpath d='M18 6 L22 10' stroke='%2336322c' stroke-width='1.2'/%3E%3C/svg%3E")
+      2 26,
+    crosshair;
+}
+.frame-personal :is(a, button, .shape, .ticket, .yk, .datafile-sheet, .mandala) {
+  cursor: auto;
+}
+.frame-personal :is(a, button, .mandala) {
+  cursor: pointer;
+}
+.sb-canvas {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.sb-eraser {
+  position: absolute;
+  z-index: 8;
+  right: 26px;
+  bottom: 18px;
+  padding: 6px 14px 6px 34px;
+  font-family: var(--font-hand), sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, #e9a29a 0 22px, transparent 22px),
+    var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 6px 4px 6px 4px;
+  rotate: -3deg;
+  cursor: pointer;
+  animation: pop 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.sb-eraser:hover {
+  rotate: 2deg;
+}
+.margin-note {
+  position: absolute;
+  z-index: 6;
+  top: clamp(108px, 15vh, 140px);
+  right: clamp(30px, 4vw, 60px);
+  max-width: 24ch;
+  font-family: var(--font-pencil), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--seal);
+  rotate: -4deg;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* ── loose things: pick them up, put them down ── */
+.frame-personal [data-loose] {
+  cursor: grab;
+  touch-action: auto;
+  transition:
+    scale 0.2s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+.frame-personal [data-loose].is-lifted {
+  cursor: grabbing;
+  scale: 1.05;
+  filter: drop-shadow(10px 16px 10px #36322c40);
+}
+.frame-personal [data-loose].is-lifted .aside {
+  rotate: 4deg;
+}
+
+@media (max-width: 760px) {
+  .margin-note,
+  .sb-pencil {
+    display: none;
+  }
+  .sb-book {
+    width: min(340px, 80vw);
+  }
+}
+/* SVG filters don't survive a 3D-turning page in Chrome; drop them mid-flip */
+.frames > .frame-personal:is(.is-leaving, .is-entering) :not(.art),
+.frames > .frame-personal:is(.is-leaving, .is-entering) .chapter-title::before {
+  filter: none !important;
+}
