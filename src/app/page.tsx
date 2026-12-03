@@ -8,7 +8,7 @@ import { CountUp } from "@/components/CountUp";
 import { Hanko } from "@/components/Hanko";
 import { Ink } from "@/components/Ink";
 import { Doodle } from "@/components/Doodle";
-import { SaveFile } from "@/components/SaveFile";
+import { Mandala } from "@/components/Mandala";
 import { Pager } from "@/components/Pager";
 import { SpeechBubble } from "@/components/SpeechBubble";
 import { Ticker } from "@/components/Ticker";
@@ -17,6 +17,7 @@ import {
   about,
   bubbleLines,
   characterSheet,
+  dataFile,
   offTheClock,
   postscript,
   watchlist,
@@ -50,7 +51,7 @@ function ChapterTitle({ id, title, note }: { id: (typeof chapters)[number]["id"]
         {c.kanji}
       </span>
       <p className="chapter-no">
-        {c.id === "extras" ? "Bonus chapter" : `Chapter ${c.n}`}
+        {c.id === "extras" ? "From her sketchbook" : `Chapter ${c.n}`}
         {note ? `, ${note}` : ""}
       </p>
       <h2>{title ?? c.title}</h2>
@@ -106,6 +107,13 @@ export default function Home() {
         </a>
       </nav>
 
+      {/* ragged watercolour edges for the sketchbook chapter */}
+      <svg className="sr-only" aria-hidden="true" focusable="false">
+        <filter id="wash" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="22" />
+        </filter>
+      </svg>
       <Pager frames={FRAMES}>
         {/* ── Cover ── */}
         <section className="frame frame-cover cover" id="cover" aria-label="Cover">
@@ -351,11 +359,41 @@ export default function Home() {
         </section>
 
         {/* ── Chapter 6: Extras (番外編) ── */}
-        <section id="extras" className="frame frame-portal" aria-label="Extras: character save file">
-          <SaveFile />
+        <section id="extras" className="frame chapter frame-personal frame-datafile" aria-label="Extras: character data file">
+          <ChapterTitle id="extras" title="Character data file" />
+          <div className="datafile">
+            <div className="datafile-art">
+              <Mandala />
+              <p className="datafile-caption">Drawn here in code. On paper, these take her an afternoon.</p>
+            </div>
+            <div className="datafile-sheet">
+              <p className="datafile-stamp" aria-hidden="true">
+                CLASSIFIED-ISH
+              </p>
+              <dl className="datafile-fields">
+                {dataFile.fields.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="stat-bars" aria-label="Stats, out of 10">
+                {dataFile.stats.map((s) => (
+                  <li key={s.label} style={{ "--v": Math.min(s.value, 10) / 10 } as CSSProperties}>
+                    <span className="stat-name">{s.label}</span>
+                    <span className="stat-track" aria-hidden="true">
+                      <span className="stat-fill" />
+                    </span>
+                    <span className={`stat-num${s.value > 10 ? " is-over" : ""}`}>{s.value}/10</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
-        <section id="off-clock" className="frame chapter" aria-label="Extras: off the clock">
+        <section id="off-clock" className="frame chapter frame-personal" aria-label="Extras: off the clock">
           <ChapterTitle id="extras" title="Off the clock" />
           <div className="hobbies">
             {offTheClock.map((h, i) => (
@@ -381,7 +419,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="watchlist" className="frame chapter" aria-label="Extras: the watchlist">
+        <section id="watchlist" className="frame chapter frame-personal" aria-label="Extras: the watchlist">
           <ChapterTitle id="extras" title="The watchlist" note="rewatch counts classified" />
           <ul className="tickets">
             {watchlist.map((w, i) => (
@@ -401,7 +439,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="yonkoma" className="frame chapter" aria-label="Extras: how I got into coding, a four-panel comic">
+        <section id="yonkoma" className="frame chapter frame-personal" aria-label="Extras: how I got into coding, a four-panel comic">
           <ChapterTitle id="extras" title="How I got into coding" note="a four-panel comic" />
           <ol className="yonkoma">
             {yonkoma.map((y, i) => (

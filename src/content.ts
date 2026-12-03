@@ -179,20 +179,16 @@ export const originNarration = {
 /* ── Chapter 6: Extras (番外編), the bonus pages at the back of the volume ── */
 // Everything here is from Priyanka; the stat numbers are jokes, edit freely.
 
-// The character data file is a different world: a retro RPG save file.
-export const saveFile = {
-  name: "PRIYANKA",
-  level: "Lv 99",
-  levelNote: "(rounded up)",
-  vitals: [
-    { label: "CLASS", value: "Senior Software Engineer" },
-    { label: "SUBCLASS", value: "Painter, weekends only" },
-    { label: "SPAWN", value: "Ghaziabad, Uttar Pradesh" },
-    { label: "HP", value: "Ramen-dependent" },
-  ],
-  effects: [
-    { name: "It is what it is", note: "Passive. Immune to panic." },
-    { name: "Majboori", note: "Origin of all power. Hindi: no other option." },
+export const dataFile = {
+  fields: [
+    { label: "Hometown", value: "Ghaziabad, Uttar Pradesh" },
+    { label: "Fuel", value: "Ramen. Chai is a supporting character." },
+    { label: "Catchphrase", value: "“It is what it is.”" },
+    { label: "Natural enemy", value: "Animals. All of them. Yes, even that one." },
+    { label: "Powered by", value: "Majboori (Hindi for “no other option”). See the comic." },
+    { label: "Levelling up", value: "Working with AI. It says it's going great." },
+    { label: "Cares about", value: "Politics and women's rights. Will bring them up at dinner." },
+    { label: "Self-assessment", value: "“Very basic.” The rest of this file disagrees." },
   ],
   stats: [
     { label: "Mandala symmetry", value: 10 },
@@ -200,35 +196,6 @@ export const saveFile = {
     { label: "Wanderlust", value: 9 },
     { label: "K-drama self-control", value: 2 },
     { label: "Courage around animals", value: 1 },
-  ],
-  quest: "Learn to work with AI. The AI says it's going great.",
-  items: [
-    { name: "Ramen", qty: "×∞", note: "Restores all HP. Main fuel." },
-    { name: "Chai", qty: "×1", note: "Supporting character." },
-    { name: "Sketchbook", qty: "×3", note: "Pages left: 2." },
-    { name: "Watercolours", qty: "×24", note: "Mostly on the canvas." },
-    { name: "Passport", qty: "×1", note: "Window-seat edition." },
-    { name: "Notebook", qty: "×1", note: "Not that kind. Just TODOs." },
-  ],
-  skills: [
-    { name: "Mandala", lv: "MAX", note: "Hours of tiny symmetrical lines. Calms the whole party." },
-    { name: "Center a div", lv: "Lv 10", note: "By hand. See chapter 4. Took the industry twenty years." },
-    { name: "Speak up", lv: "PASSIVE", note: "Politics and women's rights. Always on. Especially at dinner." },
-    { name: "Binge watch", lv: "???", note: "“Just one episode.” It is never one episode." },
-    { name: "Prompting", lv: "Lv 3↑", note: "Currently grinding this one." },
-  ],
-  weakness: [
-    { name: "Animals", note: "All of them. Yes, even that one. Damage ×10." },
-    { name: "Cliffhangers", note: "Ends every K-drama night at 3 a.m." },
-    { name: "Ramen shortage", note: "Never tested. Never will be." },
-  ],
-  dialogue: [
-    { who: "PRIYANKA", line: "It is what it is." },
-    { who: "PRIYANKA", line: "Honestly? I'm very basic." },
-    { who: "SYSTEM", line: "She is not. Please see: everything above." },
-    { who: "PRIYANKA", line: "I got into coding out of majboori." },
-    { who: "SYSTEM", line: "Majboori: Hindi for “no other option”. It worked out." },
-    { who: "PRIYANKA", line: "Wait. Is that a dog? Why is there a dog?" },
   ],
 };
 

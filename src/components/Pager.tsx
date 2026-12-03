@@ -87,6 +87,8 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       setIndex(to);
       const f = frames[to];
       document.documentElement.style.setProperty("--progress", String(to / (frames.length - 1)));
+      // lets the whole page (rail, margins) change mood with the chapter
+      document.documentElement.dataset.chapter = f.chapter;
       document.querySelectorAll<HTMLAnchorElement>(".rail-chapters a").forEach((a) => {
         a.toggleAttribute("aria-current", a.getAttribute("href") === `#${f.chapter}`);
       });

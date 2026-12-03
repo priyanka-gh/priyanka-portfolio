@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Dela_Gothic_One, DotGothic16, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Dela_Gothic_One, Klee_One, Yusei_Magic, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 
 const display = Dela_Gothic_One({
@@ -14,10 +14,16 @@ const body = Zen_Kaku_Gothic_New({
   subsets: ["latin"],
 });
 
-// pixel type for the bonus chapter's RPG save file
-const pixel = DotGothic16({
-  variable: "--font-pixel",
+// the personal chapter is her sketchbook: marker lettering, pencil handwriting
+const hand = Yusei_Magic({
+  variable: "--font-hand",
   weight: "400",
+  subsets: ["latin"],
+});
+
+const pencil = Klee_One({
+  variable: "--font-pencil",
+  weight: ["400", "600"],
   subsets: ["latin"],
 });
 
@@ -33,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${pixel.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable} ${pencil.variable}`}>
       <body>{children}</body>
     </html>
   );
