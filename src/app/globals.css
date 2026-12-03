@@ -2100,7 +2100,8 @@ figure {
 }
 
 /* short screens: numbers only */
-@media (max-height: 760px) {
+/* six chapter labels only fit beside "Say hi" on taller screens */
+@media (max-height: 820px) {
   .rail-label {
     display: none;
   }
@@ -3056,6 +3057,8 @@ figure {
   --blue: #4f9fe0; /* non-photo blue pencil */
   --blue-soft: #4f9fe080;
   --blue-faint: #4f9fe02e;
+  /* the same pencil, pressed harder: dark enough to read as text */
+  --blue-text: #2a6fb3;
 }
 
 /* the desk: a cutting mat around the page */
@@ -3114,7 +3117,7 @@ html[data-chapter="extras"] body {
   font-weight: 600;
   font-size: 12px;
   letter-spacing: 0.06em;
-  color: var(--blue);
+  color: var(--blue-text);
   pointer-events: none;
 }
 
@@ -3211,7 +3214,7 @@ html[data-chapter="extras"] body {
   font-family: var(--font-pencil), sans-serif;
   font-weight: 600;
   font-size: 12px;
-  color: var(--blue);
+  color: var(--blue-text);
   background: var(--paper);
   padding: 0 4px;
 }
@@ -3252,10 +3255,11 @@ html[data-chapter="extras"] body {
 }
 /* the editor and the artist, arguing in the empty space at the foot of the page */
 .margin-note {
-  position: absolute;
+  position: relative;
   z-index: 6;
-  bottom: 46px;
-  left: calc(var(--pad-x) + 40px);
+  order: 99; /* always the last row, after the page's content */
+  margin: 0 0 22px 24px;
+  justify-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3275,7 +3279,7 @@ html[data-chapter="extras"] body {
   padding: 4px 12px;
 }
 .note-me {
-  color: var(--blue);
+  color: var(--blue-text);
   padding-right: 6px;
 }
 
@@ -3417,7 +3421,7 @@ html[data-chapter="extras"] body {
   -webkit-text-stroke: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--blue-text);
 }
 .sb-sticker {
   position: absolute;
@@ -3781,9 +3785,7 @@ html[data-chapter="extras"] body {
 .polaroids {
   list-style: none;
   margin: clamp(10px, 2vh, 24px) 0 0;
-  padding: 0 0 70px;
-  /* fill the page below the title, photos centred in it */
-  min-height: calc(100vh - clamp(250px, 34vh, 320px));
+  padding: 0;
   display: flex;
   align-items: center;
   gap: clamp(22px, 3vw, 40px);
@@ -3793,7 +3795,7 @@ html[data-chapter="extras"] body {
   translate: 0 -14px;
 }
 .polaroid:nth-child(2) {
-  translate: 0 18px;
+  translate: 0 8px;
 }
 .polaroid:nth-child(3) {
   translate: 0 -4px;
@@ -3813,7 +3815,7 @@ html[data-chapter="extras"] body {
 .polaroid-img {
   position: relative;
   width: 100%;
-  max-height: 58vh;
+  max-height: 52vh;
   overflow: hidden;
   border: 1.5px solid var(--ink);
   background: #eee;
@@ -3862,5 +3864,21 @@ html[data-chapter="extras"] body {
   }
   .polaroid {
     flex-basis: auto;
+  }
+}
+
+/* each draft page: title, then the content centred in the space left, then
+   the editor's notes along the foot; nothing overlaps */
+.frames > .frame-personal.is-active,
+.frames > .frame-personal.is-leaving {
+  grid-template-rows: auto 1fr auto;
+}
+.frames > .frame-personal > :is(.datafile, .hobbies, .polaroids, .tickets, .yonkoma) {
+  align-self: center;
+}
+@media (max-width: 760px) {
+  .frames > .frame-personal.is-active,
+  .frames > .frame-personal.is-leaving {
+    grid-template-rows: none;
   }
 }
