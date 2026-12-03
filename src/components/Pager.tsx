@@ -161,7 +161,10 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
       const frame = (e.target as HTMLElement).closest<HTMLElement>(".frame");
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       const now = performance.now();
-      if (frame) {
+      // only a frame that can actually scroll gets first claim on the wheel
+      // (the cover clips its tilted ticker, so it is taller but never scrolls)
+      const scrollable = frame && /(auto|scroll)/.test(getComputedStyle(frame).overflowY);
+      if (frame && scrollable) {
         const atTop = frame.scrollTop <= 0;
         const atEnd = frame.scrollTop + frame.clientHeight >= frame.scrollHeight - 2;
         if ((delta > 0 && !atEnd) || (delta < 0 && !atTop)) {
