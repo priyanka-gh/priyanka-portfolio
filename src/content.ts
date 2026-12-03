@@ -147,27 +147,52 @@ export const characterSheet = {
 
 // Chronological, oldest first.
 export const origin = [
-  { year: "2019", title: "JKG International School", detail: "CBSE Class XII, 94%" },
-  { year: "2019–22", title: "Dyal Singh College, University of Delhi", detail: "BSc (Hons) Computer Science, CGPA 8.446" },
-  { year: "2022–24", title: "Vivekananda Institute of Professional Studies", detail: "Master of Computer Applications, CGPA 8.595" },
-  { year: "Feb 2024", title: "Joins Tartan", detail: "Frontend Engineer Intern" },
-  { year: "Sep 2024", title: "Goes full time", detail: "Software Engineer" },
-  { year: "Apr 2026", title: "Levels up", detail: "Senior Software Engineer" },
+  { year: "2019", title: "JKG International School", detail: "CBSE Class XII, 94%", joke: "Relatives: “and the other 6%?”" },
+  {
+    year: "2019–22",
+    title: "Dyal Singh College, University of Delhi",
+    detail: "BSc (Hons) Computer Science, CGPA 8.446",
+    joke: "Picked computer science. Reason: majboori. See the bonus chapter.",
+  },
+  {
+    year: "2022–24",
+    title: "Vivekananda Institute of Professional Studies",
+    detail: "Master of Computer Applications, CGPA 8.595",
+    joke: "Two more years. Still can't explain her job to relatives.",
+  },
+  { year: "Feb 2024", title: "Joins Tartan", detail: "Frontend Engineer Intern", joke: "First PR. First “LGTM”. Screenshotted it." },
+  { year: "Sep 2024", title: "Goes full time", detail: "Software Engineer", joke: "They kept her. Plot armour." },
+  {
+    year: "Apr 2026",
+    title: "Levels up",
+    detail: "Senior Software Engineer",
+    joke: "Now explains useEffect to others. Still doesn't trust it.",
+  },
 ];
+
+export const originNarration = {
+  caption: "Previously…",
+  text: "A girl who wanted to draw, paint and see the world. Then life said one word: majboori.",
+  sfx: "TAP TAP TAP",
+};
 
 /* ── Chapter 6: Extras (番外編), the bonus pages at the back of the volume ── */
 // Everything here is from Priyanka; the stat numbers are jokes, edit freely.
 
-export const dataFile = {
-  fields: [
-    { label: "Hometown", value: "Ghaziabad, Uttar Pradesh" },
-    { label: "Fuel", value: "Ramen. Chai is a supporting character." },
-    { label: "Catchphrase", value: "“It is what it is.”" },
-    { label: "Natural enemy", value: "Animals. All of them. Yes, even that one." },
-    { label: "Powered by", value: "Majboori (Hindi for “no other option”). See the comic." },
-    { label: "Levelling up", value: "Working with AI. It says it's going great." },
-    { label: "Cares about", value: "Politics and women's rights. Will bring them up at dinner." },
-    { label: "Self-assessment", value: "“Very basic.” The rest of this file disagrees." },
+// The character data file is a different world: a retro RPG save file.
+export const saveFile = {
+  name: "PRIYANKA",
+  level: "Lv 99",
+  levelNote: "(rounded up)",
+  vitals: [
+    { label: "CLASS", value: "Senior Software Engineer" },
+    { label: "SUBCLASS", value: "Painter, weekends only" },
+    { label: "SPAWN", value: "Ghaziabad, Uttar Pradesh" },
+    { label: "HP", value: "Ramen-dependent" },
+  ],
+  effects: [
+    { name: "It is what it is", note: "Passive. Immune to panic." },
+    { name: "Majboori", note: "Origin of all power. Hindi: no other option." },
   ],
   stats: [
     { label: "Mandala symmetry", value: 10 },
@@ -175,6 +200,35 @@ export const dataFile = {
     { label: "Wanderlust", value: 9 },
     { label: "K-drama self-control", value: 2 },
     { label: "Courage around animals", value: 1 },
+  ],
+  quest: "Learn to work with AI. The AI says it's going great.",
+  items: [
+    { name: "Ramen", qty: "×∞", note: "Restores all HP. Main fuel." },
+    { name: "Chai", qty: "×1", note: "Supporting character." },
+    { name: "Sketchbook", qty: "×3", note: "Pages left: 2." },
+    { name: "Watercolours", qty: "×24", note: "Mostly on the canvas." },
+    { name: "Passport", qty: "×1", note: "Window-seat edition." },
+    { name: "Notebook", qty: "×1", note: "Not that kind. Just TODOs." },
+  ],
+  skills: [
+    { name: "Mandala", lv: "MAX", note: "Hours of tiny symmetrical lines. Calms the whole party." },
+    { name: "Center a div", lv: "Lv 10", note: "By hand. See chapter 4. Took the industry twenty years." },
+    { name: "Speak up", lv: "PASSIVE", note: "Politics and women's rights. Always on. Especially at dinner." },
+    { name: "Binge watch", lv: "???", note: "“Just one episode.” It is never one episode." },
+    { name: "Prompting", lv: "Lv 3↑", note: "Currently grinding this one." },
+  ],
+  weakness: [
+    { name: "Animals", note: "All of them. Yes, even that one. Damage ×10." },
+    { name: "Cliffhangers", note: "Ends every K-drama night at 3 a.m." },
+    { name: "Ramen shortage", note: "Never tested. Never will be." },
+  ],
+  dialogue: [
+    { who: "PRIYANKA", line: "It is what it is." },
+    { who: "PRIYANKA", line: "Honestly? I'm very basic." },
+    { who: "SYSTEM", line: "She is not. Please see: everything above." },
+    { who: "PRIYANKA", line: "I got into coding out of majboori." },
+    { who: "SYSTEM", line: "Majboori: Hindi for “no other option”. It worked out." },
+    { who: "PRIYANKA", line: "Wait. Is that a dog? Why is there a dog?" },
   ],
 };
 

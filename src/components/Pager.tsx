@@ -143,7 +143,7 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (t.closest("input, textarea, select, [contenteditable]")) return;
+      if (t.closest("input, textarea, select, [contenteditable], [data-no-pager]")) return;
       if (e.repeat && ["ArrowRight", "ArrowDown", "PageDown", "ArrowLeft", "ArrowUp", "PageUp", " "].includes(e.key)) {
         e.preventDefault(); // holding a key turns one page, not a flurry
         return;
@@ -227,6 +227,8 @@ export function Pager({ frames, children }: { frames: Frame[]; children: ReactNo
     };
     // only a clear sideways swipe turns the page; up and down always just scroll
     const end = (e: TouchEvent) => {
+      // dragging something on the page (the div in chapter 4) is not a swipe
+      if ((e.target as HTMLElement).closest("[data-no-pager]")) return;
       const dx = e.changedTouches[0].clientX - x;
       const dy = e.changedTouches[0].clientY - y;
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);

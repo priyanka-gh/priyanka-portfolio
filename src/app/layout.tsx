@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Dela_Gothic_One, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Dela_Gothic_One, DotGothic16, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 
 const display = Dela_Gothic_One({
@@ -11,6 +11,13 @@ const display = Dela_Gothic_One({
 const body = Zen_Kaku_Gothic_New({
   variable: "--font-body",
   weight: ["400", "500", "700", "900"],
+  subsets: ["latin"],
+});
+
+// pixel type for the bonus chapter's RPG save file
+const pixel = DotGothic16({
+  variable: "--font-pixel",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -26,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${pixel.variable}`}>
       <body>{children}</body>
     </html>
   );

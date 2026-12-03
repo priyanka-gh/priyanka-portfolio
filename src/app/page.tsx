@@ -8,7 +8,7 @@ import { CountUp } from "@/components/CountUp";
 import { Hanko } from "@/components/Hanko";
 import { Ink } from "@/components/Ink";
 import { Doodle } from "@/components/Doodle";
-import { Mandala } from "@/components/Mandala";
+import { SaveFile } from "@/components/SaveFile";
 import { Pager } from "@/components/Pager";
 import { SpeechBubble } from "@/components/SpeechBubble";
 import { Ticker } from "@/components/Ticker";
@@ -17,13 +17,13 @@ import {
   about,
   bubbleLines,
   characterSheet,
-  dataFile,
   offTheClock,
   postscript,
   watchlist,
   yonkoma,
   menace,
   origin,
+  originNarration,
   profile,
   sideQuest,
   tartanArc,
@@ -320,57 +320,39 @@ export default function Home() {
 
         <section id="ultimate" className="frame chapter frame-ultimate" aria-label="Chapter 4, continued: ultimate move">
           <Ticker items={menace} tone="menace" reverse />
-          <ChapterTitle id="sheet" title="Ultimate move: centering a div" note="continued" />
+          <ChapterTitle id="sheet" title="Ultimate move: centering a div" note="continued. Your turn" />
           <CenterTheDiv />
         </section>
 
         {/* ── Chapter 5 ── */}
         <section id="origin" className="frame chapter" aria-label="Chapter 5: Origin story">
           <ChapterTitle id="origin" />
-          <ol className="stairs">
-            {origin.map((o, idx) => (
-              <li key={o.title} className="step" style={{ "--i": idx } as CSSProperties}>
-                <p className="step-year">{o.year}</p>
-                <h3>{o.title}</h3>
-                <p>{o.detail}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="origin-stage">
+            <aside className="origin-narration" aria-label="Narration">
+              <p className="origin-caption">{originNarration.caption}</p>
+              <p>{originNarration.text}</p>
+            </aside>
+            <span className="sfx origin-sfx" aria-hidden="true">
+              {originNarration.sfx}
+            </span>
+            <ol className="stairs">
+              {origin.map((o, idx) => (
+                <li key={o.title} className="step" style={{ "--i": idx } as CSSProperties}>
+                  <p className="step-year">{o.year}</p>
+                  <h3>{o.title}</h3>
+                  <p className="step-detail">{o.detail}</p>
+                  <div className="riser">
+                    <p className="step-joke">{o.joke}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* ── Chapter 6: Extras (番外編) ── */}
-        <section id="extras" className="frame chapter frame-datafile" aria-label="Extras: character data file">
-          <ChapterTitle id="extras" title="Character data file" />
-          <div className="datafile">
-            <div className="datafile-art">
-              <Mandala />
-              <p className="datafile-caption">Drawn here in code. On paper, these take her an afternoon.</p>
-            </div>
-            <div className="datafile-sheet">
-              <p className="datafile-stamp" aria-hidden="true">
-                CLASSIFIED-ISH
-              </p>
-              <dl className="datafile-fields">
-                {dataFile.fields.map((f) => (
-                  <div key={f.label}>
-                    <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className="stat-bars" aria-label="Stats, out of 10">
-                {dataFile.stats.map((s) => (
-                  <li key={s.label} style={{ "--v": Math.min(s.value, 10) / 10 } as CSSProperties}>
-                    <span className="stat-name">{s.label}</span>
-                    <span className="stat-track" aria-hidden="true">
-                      <span className="stat-fill" />
-                    </span>
-                    <span className={`stat-num${s.value > 10 ? " is-over" : ""}`}>{s.value}/10</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <section id="extras" className="frame frame-portal" aria-label="Extras: character save file">
+          <SaveFile />
         </section>
 
         <section id="off-clock" className="frame chapter" aria-label="Extras: off the clock">
