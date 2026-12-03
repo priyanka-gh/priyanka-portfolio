@@ -246,3 +246,53 @@ export const yonkoma = [
 ];
 
 export const postscript = "P.S. Ramen recommendations in Gurugram are also accepted as a way to say hi.";
+
+/* ── Her own work, taped into the drafts (images in src/assets/personal) ── */
+export type Piece = { img: string; title: string; caption: string };
+export type Exhibit = {
+  id: string;
+  title: string;
+  note: string;
+  ed: string;
+  me: string;
+  pieces: Piece[];
+};
+
+export const exhibits: Exhibit[] = [
+  {
+    id: "exhibit-a",
+    title: "Exhibit A: the mandalas",
+    note: "actual pages, not code",
+    ed: "Ed: wait, these are drawn by hand?",
+    me: "→ every single dot. ask my wrist.",
+    pieces: [
+      { img: "mandala-round", title: "The round one", caption: "One weekend, one pen, zero mistakes she'll admit to." },
+      { img: "mandala-quarter", title: "A quarter mandala", caption: "The other three quarters are implied." },
+      { img: "mandala-many", title: "Mandala crowd", caption: "Ran out of page. Did not run out of mandalas." },
+    ],
+  },
+  {
+    id: "exhibit-b",
+    title: "Exhibit B: pencil & pastel",
+    note: "also by hand",
+    ed: "Ed: we print in black and white!!",
+    me: "→ not this page.",
+    pieces: [
+      { img: "portrait", title: "Pencil fan art", caption: "He knows nothing. She knew shading." },
+      { img: "sunset", title: "Oil pastel sunset", caption: "The real sunset was less committed." },
+      { img: "pastels", title: "Mid-mess", caption: "The pastels did not survive. The field did." },
+    ],
+  },
+  {
+    id: "field-trips",
+    title: "Field trips",
+    note: "locations classified",
+    ed: "Ed: where was this?",
+    me: "→ the mountains. that's all you're getting.",
+    pieces: [
+      { img: "trip-pines", title: "Trees", caption: "Taller than her to-do list. Barely." },
+      { img: "trip-range", title: "Golden hour", caption: "Took forty photos. This is the one." },
+      { img: "trip-sun", title: "The sun", caption: "Showing off, as usual." },
+    ],
+  },
+];

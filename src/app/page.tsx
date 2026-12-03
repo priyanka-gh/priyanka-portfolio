@@ -2,6 +2,16 @@ import type { CSSProperties } from "react";
 import chinArt from "@/assets/art/chin.webp";
 import coverArt from "@/assets/art/cover.webp";
 import laughArt from "@/assets/art/laugh.webp";
+import mandalaMany from "@/assets/personal/mandala-many.jpg";
+import mandalaQuarter from "@/assets/personal/mandala-quarter.jpg";
+import mandalaRound from "@/assets/personal/mandala-round.jpg";
+import pastels from "@/assets/personal/pastels.jpg";
+import portrait from "@/assets/personal/portrait.jpg";
+import sunset from "@/assets/personal/sunset.jpg";
+import tripPines from "@/assets/personal/trip-pines.jpg";
+import tripRange from "@/assets/personal/trip-range.jpg";
+import tripSun from "@/assets/personal/trip-sun.jpg";
+import type { StaticImageData } from "next/image";
 import { Art } from "@/components/Art";
 import { CenterTheDiv } from "@/components/CenterTheDiv";
 import { CountUp } from "@/components/CountUp";
@@ -19,6 +29,7 @@ import {
   bubbleLines,
   characterSheet,
   dataFile,
+  exhibits,
   offTheClock,
   postscript,
   watchlist,
@@ -73,10 +84,26 @@ const FRAMES = [
   { id: "extras", chapter: "extras", label: "Her sketchbook", mood: "sketch" as const },
   { id: "data-file", chapter: "extras", label: "Character data file", mood: "sketch" as const },
   { id: "off-clock", chapter: "extras", label: "Off the clock", mood: "sketch" as const },
+  { id: "exhibit-a", chapter: "extras", label: "Exhibit A: the mandalas", mood: "sketch" as const },
+  { id: "exhibit-b", chapter: "extras", label: "Exhibit B: pencil & pastel", mood: "sketch" as const },
+  { id: "field-trips", chapter: "extras", label: "Field trips", mood: "sketch" as const },
   { id: "watchlist", chapter: "extras", label: "The watchlist", mood: "sketch" as const },
   { id: "yonkoma", chapter: "extras", label: "How I got into coding", mood: "sketch" as const },
   { id: "contact", chapter: "contact", label: "To be continued" },
 ];
+
+// her own work, by the key used in content.ts
+const PIECES: Record<string, StaticImageData> = {
+  "mandala-round": mandalaRound,
+  "mandala-quarter": mandalaQuarter,
+  "mandala-many": mandalaMany,
+  portrait,
+  sunset,
+  pastels,
+  "trip-pines": tripPines,
+  "trip-range": tripRange,
+  "trip-sun": tripSun,
+};
 
 export default function Home() {
   return (
@@ -480,8 +507,40 @@ export default function Home() {
           </div>
         </section>
 
+        {exhibits.map((ex, n) => (
+          <section key={ex.id} id={ex.id} className="frame chapter frame-personal" aria-label={`Extras: ${ex.title}`}>
+            <Sketchbook page={3 + n} />
+            <ChapterTitle id="extras" title={ex.title} note={ex.note} />
+            <p className="margin-note" aria-hidden="true">
+              <span className="note-ed">{ex.ed}</span>
+              <span className="note-me">{ex.me}</span>
+            </p>
+            <ul className="polaroids">
+              {ex.pieces.map((pc, i) => {
+                const img = PIECES[pc.img];
+                const aspect = img.width / img.height;
+                return (
+                  <li
+                    key={pc.img}
+                    className="polaroid slam"
+                    data-loose
+                    style={{ "--k": i, "--r": `${[-2.2, 1.6, -1.2][i]}deg`, flexGrow: aspect } as CSSProperties}
+                  >
+                    <div className="polaroid-img" style={{ aspectRatio: `${img.width} / ${img.height}` }}>
+                      <Art src={img} alt={`${pc.title}, by Priyanka`} sizes="(max-width: 760px) 90vw, 45vw" position="50% 50%" />
+                    </div>
+                    <p className="polaroid-cap">
+                      <b>{pc.title}</b> {pc.caption}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+
         <section id="watchlist" className="frame chapter frame-personal" aria-label="Extras: the watchlist">
-          <Sketchbook page={3} />
+          <Sketchbook page={6} />
           <ChapterTitle id="extras" title="The watchlist" note="rewatch counts classified" />
           <p className="margin-note" aria-hidden="true">
             <span className="note-ed">Ed: rank these by how hard you cried?</span>
@@ -507,7 +566,7 @@ export default function Home() {
         </section>
 
         <section id="yonkoma" className="frame chapter frame-personal" aria-label="Extras: how I got into coding, a four-panel comic">
-          <Sketchbook page={4} />
+          <Sketchbook page={7} />
           <ChapterTitle id="extras" title="How I got into coding" note="a four-panel comic" />
           <p className="margin-note" aria-hidden="true">
             <span className="note-ed">Ed: panel 3 needs more despair.</span>
