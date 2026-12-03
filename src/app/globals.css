@@ -3044,52 +3044,54 @@ figure {
   }
 }
 
-/* ══ The personal chapter: her sketchbook ══════════════
-   Same panels, jokes and layouts as the rest of the book, but drawn by hand
-   instead of printed: pencil graphite on cream paper, watercolour washes
-   where the manga uses red ink, pencil hatching where it uses halftone dots,
-   handwritten lettering, masking tape and a spiral binding. The rail and
-   margins switch too, so it's obvious the book has changed hands. */
+/* ══ The personal chapter: her draft pages ════════════
+   Still this manga: the same ink, halftone, lettering and red seal. But these
+   pages are her drafts, not the printed book: manuscript paper with
+   non-photo-blue guide lines, blue pencil underdrawing showing past the ink,
+   screentone half applied, sound effects lettered but not filled in, a 下書き
+   (draft) stamp, and the editor's red pen arguing with her in the margins.
+   The margins around the book turn into her cutting mat. */
 .frame-personal,
-html[data-chapter="extras"] .rail,
-html[data-chapter="extras"] .pager {
-  --ink: #36322c;
-  --paper: #f8f2e4;
-  --seal: #4c6fbf;
-  --tone-dark: #6a6257;
-  --wash: #9dbbe8;
-  --wash-2: #f1b9a3;
-  --line: 2.5px;
-  --halftone: repeating-linear-gradient(-45deg, #36322c2e 0 1px, transparent 1px 6px);
-  --font-display: var(--font-hand);
-  --font-body: var(--font-pencil);
-  color: var(--ink);
-  font-family: var(--font-pencil), "Hiragino Sans", system-ui, sans-serif;
+.frame-sketchcover {
+  --blue: #4f9fe0; /* non-photo blue pencil */
+  --blue-soft: #4f9fe080;
+  --blue-faint: #4f9fe02e;
 }
 
-/* the margins around the book: cream paper, hatched */
+/* the desk: a cutting mat around the page */
 html body {
   transition: background-color 0.6s ease;
 }
 html[data-chapter="extras"] body {
   background:
-    repeating-linear-gradient(-45deg, #36322c1c 0 1px, transparent 1px 7px),
-    #ece2cc;
-}
-html[data-chapter="extras"] .rail,
-html[data-chapter="extras"] .rail-chapters a,
-html[data-chapter="extras"] .pager {
-  transition: background-color 0.6s ease, color 0.6s ease;
+    linear-gradient(#4f9fe02e 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(90deg, #4f9fe02e 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(#4f9fe01a 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, #4f9fe01a 1px, transparent 1px) 0 0 / 20px 20px,
+    #eef3f7;
 }
 
-/* the page itself: cream paper with a little grain */
+/* manuscript paper: a blue outer trim line, an inner frame, a ruler along
+   the top and side, and the spiral the pages hang from */
 .frames > .frame-personal {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    var(--paper);
   padding-left: calc(var(--pad-x) + 18px);
+  isolation: isolate;
 }
-/* spiral binding down the left edge */
+.frames > .frame-personal::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10px 10px 10px 36px;
+  pointer-events: none;
+  border: 1px solid var(--blue-soft);
+  outline: 1px dashed var(--blue-faint);
+  outline-offset: -18px;
+  background:
+    repeating-linear-gradient(90deg, var(--blue-soft) 0 1px, transparent 1px 10px) 0 0 / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--blue-soft) 0 1px, transparent 1px 50px) 0 0 / 100% 10px no-repeat,
+    repeating-linear-gradient(0deg, var(--blue-soft) 0 1px, transparent 1px 10px) 100% 0 / 5px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--blue-soft) 0 1px, transparent 1px 50px) 100% 0 / 10px 100% no-repeat;
+}
 .frames > .frame-personal::before {
   content: "";
   position: absolute;
@@ -3100,290 +3102,227 @@ html[data-chapter="extras"] .pager {
   width: 22px;
   pointer-events: none;
   background:
-    radial-gradient(circle at 7px 50%, #36322c 0 4px, transparent 4.6px) 0 0 / 22px 28px repeat-y,
-    radial-gradient(ellipse 9px 3px at 15px 50%, #8c857a 0 100%, transparent) 0 -3px / 22px 28px repeat-y;
+    radial-gradient(circle at 7px 50%, var(--ink) 0 4px, transparent 4.6px) 0 0 / 22px 28px repeat-y,
+    radial-gradient(ellipse 9px 3px at 15px 50%, var(--ink) 0 100%, transparent) 0 -3px / 22px 28px repeat-y;
 }
-.frame-personal h1,
-.frame-personal h2,
-.frame-personal h3 {
-  font-family: var(--font-hand), "Hiragino Sans", sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+.draft-tag {
+  position: absolute;
+  z-index: 6;
+  right: 26px;
+  bottom: 16px;
+  font-family: var(--font-pencil), sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  pointer-events: none;
 }
 
-/* chapter banner: a watercolour wash instead of a black slab */
-.frame-personal .chapter-title {
-  background: none;
-  color: var(--ink);
-  clip-path: none;
-  transform: rotate(-0.6deg);
-  isolation: isolate;
+/* chapter banner: inked like the rest, with a blue 番外編 block and a red
+   下書き stamp */
+.frame-personal .chapter-kanji {
+  background: var(--blue);
 }
-.frame-personal .chapter-title::before {
+.frame-personal .chapter-title h2 {
+  position: relative;
+  justify-self: start;
+}
+.frame-personal .chapter-title h2::after {
+  content: "下書き";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 22px);
+  translate: 0 -50%;
+  padding: 3px 9px;
+  font-family: var(--font-display), "Hiragino Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--seal);
+  border: 2.5px solid var(--seal);
+  border-radius: 4px;
+  rotate: 8deg;
+  opacity: 0.95;
+}
+
+/* blue pencil underdrawing, sketched a little off from the inked lines */
+.frame-personal .hobby::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 6px 0;
-  background:
-    radial-gradient(60% 120% at 18% 40%, #9dbbe8e6 0 45%, transparent 75%),
-    radial-gradient(55% 110% at 62% 60%, #b5cbeedd 0 40%, transparent 78%),
-    radial-gradient(35% 90% at 92% 35%, #f1b9a3cc 0 40%, transparent 75%);
-  filter: url(#wash);
-  opacity: 0.9;
-}
-.frame-personal .chapter-kanji {
-  background: none;
-  color: var(--seal);
-  border: 2.5px solid var(--seal);
-  border-radius: 46% 54% 50% 50% / 8% 10% 9% 7%;
-  font-family: var(--font-hand), sans-serif;
-}
-.frame-personal .chapter-no {
-  color: var(--tone-dark);
-  font-weight: 600;
-}
-.frame-personal .chapter-title h2 {
-  text-shadow: 2px 2px 0 var(--paper);
-}
-
-/* sound effects: marker lettering with a wash behind, not a printed shadow */
-.frame-personal .sfx {
-  font-family: var(--font-hand), sans-serif;
-  color: var(--paper);
-  -webkit-text-stroke: 2px var(--ink);
-  text-shadow: 3px 3px 0 var(--wash);
-}
-/* joke pills and bubbles: pencil outlines, softer shadow */
-.frame-personal .aside,
-.frame-personal .ticket,
-.frame-personal .datafile-sheet {
-  box-shadow: 4px 5px 0 #36322c33;
-}
-.frame-personal .aside {
-  font-family: var(--font-pencil);
-  font-weight: 600;
-}
-
-/* masking tape holds things onto the page */
-.frame-personal .hobby::before,
-.frame-personal .datafile-sheet::before,
-.frame-personal .datafile-art::before,
-.frame-personal .yk::after,
-.frame-personal .ticket .ticket-kind::after {
-  content: "";
-  position: absolute;
-  z-index: 6;
-  width: 92px;
-  height: 24px;
-  background: repeating-linear-gradient(90deg, #f1b9a3a6 0 7px, #f7e3c8b3 7px 14px);
-  box-shadow: 0 1px 2px #0000001f;
-  clip-path: polygon(3% 0, 97% 6%, 100% 48%, 96% 100%, 4% 94%, 0 52%);
+  inset: -9px -5px -4px -10px;
+  border: 1.5px solid var(--blue-soft);
+  border-radius: 3px;
+  rotate: 1.4deg;
   pointer-events: none;
 }
-.frame-personal .hobby::before {
-  top: 2px;
-  left: -26px;
-  width: 80px;
-  rotate: -40deg;
-}
 .frame-personal .hobby:nth-child(even)::before {
-  rotate: -34deg;
-  background: repeating-linear-gradient(90deg, #9dbbe8a6 0 7px, #e4edf9b3 7px 14px);
+  inset: -5px -10px -9px -4px;
+  rotate: -1.2deg;
 }
-.frame-personal .datafile-sheet::before {
-  top: -12px;
-  left: -26px;
-  rotate: -32deg;
+.frame-personal .ticket,
+.frame-personal .datafile-sheet {
+  box-shadow:
+    6px 6px 0 var(--ink),
+    -7px -6px 0 -1.5px var(--paper),
+    -7px -6px 0 0 var(--blue-soft);
 }
+.frame-personal .yk-panel {
+  box-shadow:
+    -6px 5px 0 -1.5px var(--paper),
+    -6px 5px 0 0 var(--blue-soft);
+}
+/* compass lines under the mandala */
 .frame-personal .datafile-art {
   position: relative;
 }
 .frame-personal .datafile-art::before {
-  top: 4%;
-  right: 6%;
-  rotate: 38deg;
-  background: repeating-linear-gradient(90deg, #9dbbe8a6 0 7px, #e4edf9b3 7px 14px);
-}
-.frame-personal .yk {
-  position: relative;
-}
-.frame-personal .yk::after {
-  top: 26px;
-  right: 18px;
-  width: 70px;
-  rotate: 6deg;
-}
-.frame-personal .yk:nth-child(odd)::after {
-  right: auto;
-  left: 54px;
-  rotate: -5deg;
-}
-.frame-personal .ticket .ticket-kind {
-  position: relative;
-}
-
-/* ── data file ── */
-.frame-personal .datafile-sheet {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -16px;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(min(100%, 46vh, 400px) + 32px);
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--blue-soft);
+  border-radius: 50%;
   background:
-    repeating-linear-gradient(transparent 0 33px, #4c6fbf26 33px 34px),
+    linear-gradient(var(--blue-soft), var(--blue-soft)) center / 1px 100% no-repeat,
+    linear-gradient(var(--blue-soft), var(--blue-soft)) center / 100% 1px no-repeat;
+}
+
+/* screentone only half applied: cut off along a diagonal */
+.frame-personal .hobby-2 .shape-in,
+.frame-personal .hobby-4 .shape-in,
+.frame-personal .ticket:nth-child(odd) {
+  background:
+    linear-gradient(118deg, var(--paper) 0 55%, transparent 55.2%),
+    var(--halftone),
     var(--paper);
-  border-radius: 3px 6px 4px 8px;
 }
-.frame-personal .datafile-stamp {
-  font-family: var(--font-hand);
-  border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%;
-  rotate: 5deg;
-}
-.frame-personal .datafile-fields dt {
-  font-family: var(--font-hand);
-  font-size: 14px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--seal);
-}
-.frame-personal .datafile-fields > div {
-  border-bottom-color: #36322c40;
-}
-.frame-personal .datafile-fields dd,
-.frame-personal .stat-bars li {
+.frame-personal .hobby-2 .shape-in::after,
+.frame-personal .hobby-4 .shape-in::after {
+  content: "tone ↘";
+  position: absolute;
+  right: 14px;
+  bottom: 58px;
+  font-family: var(--font-pencil), sans-serif;
   font-weight: 600;
-}
-/* stat bars filled with watercolour, edges left uneven */
-.frame-personal .stat-track {
-  border-radius: 2px 5px 3px 6px;
+  font-size: 12px;
+  color: var(--blue);
   background: var(--paper);
-}
-.frame-personal .stat-fill,
-.frame-personal .stat-bars li:nth-child(odd) .stat-fill {
-  background: linear-gradient(90deg, #9dbbe8, #7f9fdc 70%, #9dbbe8cc);
-  filter: url(#wash);
-}
-.frame-personal .stat-bars li:nth-child(even) .stat-fill {
-  background: linear-gradient(90deg, #f1b9a3, #e99d84 70%, #f1b9a3cc);
-}
-.frame-personal .stat-num {
-  font-family: var(--font-hand);
-}
-.frame-personal .datafile-caption {
-  font-family: var(--font-pencil);
+  padding: 0 4px;
 }
 
-/* ── off the clock ── */
-.frame-personal .hobby-n {
-  font-family: var(--font-hand);
-  color: var(--wash);
-  -webkit-text-stroke: 1.5px var(--ink);
-}
-.frame-personal .hobby-2 .sfx {
-  color: var(--wash-2);
-  text-shadow: 3px 3px 0 var(--ink);
-}
-.frame-personal .doodle .fill-seal {
-  fill: var(--wash);
-}
-
-/* ── watchlist ── */
-.frame-personal .ticket {
-  border-radius: 4px 8px 5px 7px;
-}
-.frame-personal .ticket-kind {
-  font-family: var(--font-hand);
-  letter-spacing: 0.04em;
-  background: var(--seal) !important;
-}
-.frame-personal .ticket-stub {
-  font-family: var(--font-hand);
-  color: var(--seal);
-}
-
-/* ── yonkoma ── */
-.frame-personal .yk::before {
-  font-family: var(--font-hand);
-  border-radius: 50% 46% 52% 48%;
-}
-.frame-personal .yk:nth-child(2)::before,
-.frame-personal .yk:nth-child(4)::before {
-  background: var(--seal);
-}
-.frame-personal .yk-panel {
-  border-radius: 3px 6px 4px 5px;
-}
-/* the photos sit in the sketchbook like pencil drawings */
-.frame-personal .art {
-  filter: grayscale(1) sepia(0.25) contrast(0.95);
-  mix-blend-mode: multiply;
-}
-.frame-personal .yk-1 .yk-panel .art {
-  filter: grayscale(1) sepia(0.35) contrast(0.9);
-}
-.frame-personal .yk-bubble {
-  font-family: var(--font-pencil);
-  font-weight: 600;
+/* lettering not inked in yet: outlined, with the blue pencil guide behind */
+.frame-personal .sfx,
+.frame-personal .yk-sfx {
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow:
+    -3px 3px 0 var(--blue-soft),
+    4px 4px 0 transparent;
 }
 .frame-personal .yk-sfx {
-  font-family: var(--font-hand);
-  color: var(--wash);
-  text-shadow: 4px 4px 0 var(--ink);
-}
-.frame-personal .yk-3 .yk-panel {
-  background: #2e3a55;
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--seal);
 }
 
-@media (max-width: 760px) {
-  .frames > .frame-personal {
-    padding-left: var(--pad-x);
-  }
-  .frames > .frame-personal::before {
-    display: none;
-  }
+/* stat bars: inked where filled, blue pencil hatching where not yet */
+.frame-personal .stat-track {
+  background:
+    repeating-linear-gradient(-45deg, var(--blue-soft) 0 1px, transparent 1px 5px),
+    var(--paper);
 }
-.frame-personal .mandala-hint {
-  font-family: var(--font-pencil);
+
+/* the editor's red pen */
+.red-strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--seal);
+  text-decoration-thickness: 2.5px;
+}
+.red-fix {
+  font-family: var(--font-pencil), sans-serif;
   font-weight: 600;
-  border-radius: 40% 60% 50% 50% / 60% 50% 50% 40%;
+  color: var(--seal);
+  display: inline-block;
+  rotate: -2deg;
 }
-.frame-personal .ticket .ticket-kind::after {
-  top: -30px;
-  left: -46px;
-  width: 78px;
-  rotate: -34deg;
+/* the editor and the artist, arguing in the empty space at the foot of the page */
+.margin-note {
+  position: absolute;
+  z-index: 6;
+  bottom: 46px;
+  left: calc(var(--pad-x) + 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  max-width: 70%;
+  font-family: var(--font-pencil), sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  rotate: -1.5deg;
+  pointer-events: none;
+}
+.note-ed {
+  color: var(--seal);
+  border: 2px solid var(--seal);
+  border-radius: 50% 46% 52% 48% / 60% 50% 50% 40%;
+  padding: 4px 12px;
+}
+.note-me {
+  color: var(--blue);
+  padding-right: 6px;
 }
 
-/* ══ The sketchbook behaves differently, too ═════════ */
-
-/* ── the cover: a closed sketchbook on the desk ── */
+/* ── the cover: her sketchbook, drawn in ink ── */
 .frames > .frame-sketchcover {
   background:
-    repeating-linear-gradient(-45deg, #36322c14 0 1px, transparent 1px 7px),
-    #ece2cc;
+    linear-gradient(#4f9fe02e 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(90deg, #4f9fe02e 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(#4f9fe01a 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, #4f9fe01a 1px, transparent 1px) 0 0 / 20px 20px,
+    #eef3f7;
   overflow: hidden;
 }
 .frames > .frame-sketchcover.is-active,
 .frames > .frame-sketchcover.is-leaving {
   place-items: center;
   align-content: center;
-  gap: 22px;
+  gap: 26px;
 }
 .sb-desk {
   position: relative;
   display: grid;
   place-items: center;
 }
+/* focus lines behind the book, the way manga introduces something important */
+.frames > .frame-sketchcover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--ink) 0deg 0.7deg, transparent 0.7deg 5deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent 24%, #000 48%);
+  mask-image: radial-gradient(circle at 50% 46%, transparent 24%, #000 48%);
+  opacity: 0.22;
+}
 .sb-book {
   position: relative;
-  width: min(440px, 70vw, 52vh);
+  width: min(430px, 70vw, 50vh);
   aspect-ratio: 3 / 4;
   rotate: -3deg;
-  /* the stack of pages under the cover */
+  /* page edges, inked, under the cover */
   box-shadow:
-    3px 3px 0 #f8f2e4,
-    4px 4px 0 #b9ad95,
-    7px 7px 0 #f8f2e4,
-    8px 8px 0 #b9ad95,
-    11px 11px 0 #f8f2e4,
-    12px 12px 0 #b9ad95,
-    26px 30px 40px #36322c40;
-  border-radius: 4px 10px 10px 4px;
+    5px 5px 0 var(--paper),
+    5px 5px 0 2.5px var(--ink),
+    11px 11px 0 var(--paper),
+    11px 11px 0 2.5px var(--ink),
+    18px 18px 0 0 var(--ink);
   transition: rotate 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .sb-book:hover {
@@ -3393,98 +3332,101 @@ html[data-chapter="extras"] .pager {
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: 4px 10px 10px 4px;
-  /* kraft board, with fibres */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, #cfab74, #b98f57);
-  box-shadow: inset 0 0 0 2px #00000014, inset 10px 0 18px -10px #0000004d;
+    radial-gradient(circle, var(--ink) 0.9px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--paper);
+  border: 3px solid var(--ink);
   transform-origin: left center;
   backface-visibility: hidden;
 }
-/* spiral rings down the spine */
+/* tone only on the shaded lower half of the cover */
+.sb-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--paper) 0 52%, transparent 52.3%);
+  pointer-events: none;
+}
+.sb-cover > * {
+  z-index: 1;
+}
 .sb-cover::before {
   content: "";
   position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: -9px;
-  width: 22px;
+  z-index: 2;
+  top: 12px;
+  bottom: 12px;
+  left: -12px;
+  width: 24px;
   background:
-    radial-gradient(circle at 15px 50%, #36322c 0 3.5px, transparent 4px) 0 0 / 22px 26px repeat-y,
-    radial-gradient(ellipse 10px 3px at 7px 50%, #7d776c 0 100%, transparent) 0 -3px / 22px 26px repeat-y;
+    radial-gradient(circle at 17px 50%, var(--paper) 0 2.5px, var(--ink) 3px 5px, transparent 5.5px) 0 0 / 24px 26px repeat-y,
+    radial-gradient(ellipse 11px 3.5px at 7px 50%, var(--ink) 0 100%, transparent) 0 -3px / 24px 26px repeat-y;
 }
 .sb-label {
   position: absolute;
-  top: 16%;
-  left: 14%;
-  right: 12%;
-  padding: 18px 20px 16px;
-  background: var(--paper, #f8f2e4);
-  background: #f8f2e4;
-  color: #36322c;
-  box-shadow: 0 2px 4px #0000002e;
+  top: 14%;
+  left: 13%;
+  right: 13%;
+  padding: 16px 18px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
   rotate: 1.5deg;
-}
-.sb-label::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  translate: -50% 0;
-  width: 96px;
-  height: 24px;
-  background: repeating-linear-gradient(90deg, #9dbbe8a6 0 7px, #e4edf9b3 7px 14px);
-  rotate: -3deg;
 }
 .sb-kanji {
   float: right;
   writing-mode: vertical-rl;
-  font-family: var(--font-hand), sans-serif;
-  color: #4c6fbf;
-  border: 2px solid #4c6fbf;
-  border-radius: 46% 54% 50% 50% / 8% 10% 9% 7%;
-  padding: 6px 3px;
+  font-family: var(--font-display), sans-serif;
+  color: var(--paper);
+  background: var(--blue);
+  padding: 8px 4px;
+  margin: -4px -4px 4px 10px;
   font-size: 15px;
   line-height: 1;
 }
 .sb-label h2 {
-  font-family: var(--font-hand), sans-serif;
-  font-weight: 400;
-  font-size: clamp(32px, 4.4vh, 46px);
-  line-height: 1.05;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(26px, 3.6vh, 38px);
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 .sb-label p {
   margin-top: 8px;
-  font-family: var(--font-pencil), sans-serif;
-  font-weight: 600;
   font-size: 14px;
+  font-weight: 700;
   line-height: 1.45;
 }
 .sb-private {
   position: absolute;
-  left: 16%;
-  bottom: 12%;
-  font-family: var(--font-hand), sans-serif;
+  left: 13%;
+  bottom: 11%;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(22px, 3vh, 30px);
-  color: #8a2f22;
+  color: var(--seal);
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
   rotate: -6deg;
   line-height: 1.1;
+  background: var(--paper);
+  padding: 4px 10px;
+  border: 3px solid var(--seal);
 }
 .sb-private small {
   display: block;
   font-family: var(--font-pencil), sans-serif;
+  -webkit-text-stroke: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #36322c;
+  color: var(--blue);
 }
 .sb-sticker {
   position: absolute;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #f8f2e4;
-  box-shadow: 0 2px 3px #00000038;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 .sb-sticker .doodle {
   height: auto;
@@ -3494,40 +3436,38 @@ html[data-chapter="extras"] .pager {
   width: 92px;
   height: 92px;
   right: 9%;
-  top: 52%;
+  top: 50%;
   rotate: 12deg;
 }
 .sb-sticker-2 {
   width: 84px;
-  height: 64px;
-  border-radius: 10px;
-  left: 14%;
-  top: 56%;
+  height: 62px;
+  border-radius: 6px;
+  left: 13%;
+  top: 54%;
   rotate: -8deg;
-  background: #e4edf9;
 }
 .sb-sticker-3 {
   width: 74px;
   height: 74px;
-  right: 22%;
-  bottom: 7%;
-  background: #f1b9a3;
-  font-family: var(--font-hand), sans-serif;
-  font-size: 15px;
-  color: #36322c;
+  right: 24%;
+  bottom: 6%;
+  background: var(--seal);
+  color: var(--paper);
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
   rotate: -14deg;
 }
-/* the elastic band, holding it shut */
+/* the elastic band holding it shut */
 .sb-band {
   position: absolute;
   z-index: 2;
-  top: -8px;
-  bottom: -8px;
+  top: -10px;
+  bottom: -10px;
   right: 13%;
   width: 14px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #26231f, #4a453d 45%, #26231f);
-  box-shadow: 2px 0 3px #0000004d;
+  background: var(--ink);
+  box-shadow: 3px 0 0 var(--paper), 3px 0 0 1px var(--ink);
   transform-origin: 50% 0;
 }
 .sb-book:hover .sb-band {
@@ -3541,44 +3481,45 @@ html[data-chapter="extras"] .pager {
     translate: -3px 0;
   }
 }
-/* a pencil lying beside it */
+/* a pencil, inked */
 .sb-pencil {
   position: absolute;
-  right: calc(50% - min(440px, 70vw, 52vh) / 2 - 90px);
-  top: 18%;
-  width: 18px;
-  height: min(380px, 44vh);
+  right: calc(50% - min(430px, 70vw, 50vh) / 2 - 92px);
+  top: 16%;
+  width: 20px;
+  height: min(370px, 42vh);
   rotate: 16deg;
-  border-radius: 3px;
   background:
-    linear-gradient(#36322c, #36322c) top / 6px 18px no-repeat,
-    linear-gradient(#e9cfa3, #e9cfa3) top / 100% 46px no-repeat,
-    linear-gradient(#e9a29a, #e9a29a) bottom / 100% 26px no-repeat,
-    linear-gradient(#9aa0a6, #9aa0a6) calc(100% - 0px) calc(100% - 26px) / 100% 10px no-repeat,
-    linear-gradient(90deg, #f2c94c, #f6d86b 50%, #e0b43a);
-  clip-path: polygon(50% 0, 100% 46px, 100% 100%, 0 100%, 0 46px);
-  box-shadow: 6px 10px 12px #0000002e;
+    linear-gradient(var(--ink), var(--ink)) top / 6px 16px no-repeat,
+    linear-gradient(var(--paper), var(--paper)) top / 100% 44px no-repeat,
+    linear-gradient(var(--seal), var(--seal)) bottom / 100% 24px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 24px) / 100% 3px no-repeat,
+    linear-gradient(90deg, var(--ink) 0 3px, var(--paper) 3px calc(50% - 1px), var(--ink) calc(50% - 1px) calc(50% + 1px), var(--paper) calc(50% + 1px) calc(100% - 3px), var(--ink) calc(100% - 3px));
+  clip-path: polygon(50% 0, 100% 44px, 100% 100%, 0 100%, 0 44px);
+  filter: drop-shadow(4px 4px 0 var(--ink));
 }
 .sb-open {
   position: relative;
   z-index: 3;
-  font-family: var(--font-hand), sans-serif;
-  font-size: 22px;
-  color: #36322c;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-weight: 700;
+  color: var(--paper);
   text-decoration: none;
-  padding: 6px 16px;
-  background: #f8f2e4;
-  border: 2.5px solid #36322c;
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: var(--seal);
+  border: var(--line) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
   rotate: -1.5deg;
-  transition: rotate 0.2s, translate 0.2s;
+  transition: translate 0.12s, box-shadow 0.12s;
 }
 .sb-open:hover {
-  rotate: 1deg;
-  translate: 4px 0;
+  translate: -1px -1px;
+  box-shadow: 6px 6px 0 var(--ink);
 }
 .sb-open:focus-visible {
-  outline: 3px dashed #4c6fbf;
+  outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
 .frame .sb-book {
@@ -3611,7 +3552,7 @@ html[data-chapter="extras"] .pager {
 @keyframes sb-desk-out {
   0%,
   55% {
-    background-color: #ece2cc;
+    background-color: #eef3f7;
   }
   100% {
     background: transparent;
@@ -3636,7 +3577,8 @@ html[data-chapter="extras"] .pager {
   }
 }
 .frame-sketchcover.is-leaving.dir-next .sb-open,
-.frame-sketchcover.is-leaving.dir-next .sb-pencil {
+.frame-sketchcover.is-leaving.dir-next .sb-pencil,
+.frames > .frame-sketchcover.is-leaving.dir-next::before {
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -3655,7 +3597,7 @@ html[data-chapter="extras"] .pager {
   }
 }
 
-/* ── turning sketchbook pages: they flip on the spiral, not wipe ── */
+/* ── turning draft pages: they flip on the spiral, not wipe ── */
 .frames > .frame-personal.is-leaving.dir-next {
   z-index: 4;
   transform-origin: left center;
@@ -3675,11 +3617,9 @@ html[data-chapter="extras"] .pager {
 @keyframes page-flip-away {
   0% {
     transform: perspective(2600px) rotateY(0);
-    box-shadow: 0 0 0 #0000;
   }
   100% {
     transform: perspective(2600px) rotateY(-100deg);
-    box-shadow: -30px 0 60px #0006;
     filter: brightness(0.75);
   }
 }
@@ -3697,25 +3637,21 @@ html[data-chapter="extras"] .pager {
     filter: brightness(0.82);
   }
 }
-/* the turn sound is a soft pencil-and-paper シャッ, not speed lines */
+/* SVG filters don't survive a 3D-turning page in Chrome; drop them mid-flip */
+.frames > .frame-personal:is(.is-leaving, .is-entering) :not(.art) {
+  filter: none !important;
+}
+/* the turn sound is lettered in outline too, not yet inked */
 .turn-flash.is-sketch {
-  background: none;
-  -webkit-mask-image: none;
-  mask-image: none;
-  place-items: end start;
-  padding: 0 0 8% 10%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, #4f9fe08c 0deg 0.6deg, transparent 0.6deg 6deg);
 }
 .turn-flash.is-sketch span {
-  font-family: var(--font-hand), "Hiragino Sans", sans-serif;
-  font-size: clamp(40px, 6vw, 80px);
-  color: #36322c;
-  -webkit-text-stroke: 0;
-  text-shadow: 3px 3px 0 #9dbbe8;
-  opacity: 0.85;
-  rotate: -6deg;
+  color: var(--paper);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: -5px 5px 0 #4f9fe08c;
 }
 
-/* ── things get drawn in, not slammed in ── */
+/* ── things get pencilled in, then inked ── */
 .frame.frame-personal .slam {
   animation-name: sketch-in;
   animation-duration: 0.9s;
@@ -3723,10 +3659,13 @@ html[data-chapter="extras"] .pager {
 }
 @keyframes sketch-in {
   from {
-    opacity: 0.35;
+    opacity: 0.5;
     clip-path: inset(-60px 100% -60px -60px);
     transform: rotate(var(--r, 0deg)) translateY(6px);
-    filter: grayscale(1) contrast(0.6);
+    filter: sepia(1) hue-rotate(170deg) saturate(3) brightness(1.3);
+  }
+  60% {
+    filter: sepia(1) hue-rotate(170deg) saturate(3) brightness(1.3);
   }
   to {
     opacity: 1;
@@ -3747,25 +3686,11 @@ html[data-chapter="extras"] .pager {
     clip-path: inset(-20px -20px -20px -20px);
   }
 }
-.frame.frame-personal .chapter-title {
-  animation: wash-in 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both 0.15s;
-}
-@keyframes wash-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0.4;
-  }
-  to {
-    clip-path: inset(-20px -20px -20px -20px);
-    opacity: 1;
-  }
-}
 
 /* ── line boil: drawings never quite sit still ── */
 .frame-personal .doodle,
 .frame-personal .mandala svg,
 .frame-personal .hobby-n,
-.frame-personal .margin-note,
 .frame-sketchcover .sb-sticker .doodle {
   animation: boil 0.42s steps(1) infinite;
 }
@@ -3781,11 +3706,10 @@ html[data-chapter="extras"] .pager {
   }
 }
 
-/* ── doodling in the margins ── */
+/* ── sketching in the margins ── */
 .frames > .frame-personal {
-  isolation: isolate;
   cursor:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25 L5 19 L21 3 L25 7 L9 23 Z' fill='%23f2c94c' stroke='%2336322c' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 25 L5 19 L9 23 Z' fill='%23e9cfa3' stroke='%2336322c' stroke-width='1.2'/%3E%3Cpath d='M3 25 L4 22 L6 24 Z' fill='%2336322c'/%3E%3Cpath d='M18 6 L22 10' stroke='%2336322c' stroke-width='1.2'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25 L5 19 L21 3 L25 7 L9 23 Z' fill='%234f9fe0' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 25 L5 19 L9 23 Z' fill='%23fff' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 25 L4 22 L6 24 Z' fill='%234f9fe0'/%3E%3C/svg%3E")
       2 26,
     crosshair;
 }
@@ -3806,16 +3730,15 @@ html[data-chapter="extras"] .pager {
   position: absolute;
   z-index: 8;
   right: 26px;
-  bottom: 18px;
-  padding: 6px 14px 6px 34px;
-  font-family: var(--font-hand), sans-serif;
-  font-size: 16px;
+  bottom: 40px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--ink);
-  background:
-    linear-gradient(90deg, #e9a29a 0 22px, transparent 22px),
-    var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: 6px 4px 6px 4px;
+  background: var(--paper);
+  border: var(--line) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   rotate: -3deg;
   cursor: pointer;
   animation: pop 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
@@ -3823,51 +3746,33 @@ html[data-chapter="extras"] .pager {
 .sb-eraser:hover {
   rotate: 2deg;
 }
-.margin-note {
-  position: absolute;
-  z-index: 6;
-  top: clamp(108px, 15vh, 140px);
-  right: clamp(30px, 4vw, 60px);
-  max-width: 24ch;
-  font-family: var(--font-pencil), sans-serif;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--seal);
-  rotate: -4deg;
-  text-align: right;
-  pointer-events: none;
-}
 
-/* ── loose things: pick them up, put them down ── */
+/* ── loose panels: pick them up, put them down ── */
 .frame-personal [data-loose] {
   cursor: grab;
-  touch-action: auto;
-  transition:
-    scale 0.2s cubic-bezier(0.3, 1.4, 0.5, 1),
-    box-shadow 0.2s,
-    filter 0.2s;
+  transition: scale 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .frame-personal [data-loose].is-lifted {
   cursor: grabbing;
   scale: 1.05;
-  filter: drop-shadow(10px 16px 10px #36322c40);
-}
-.frame-personal [data-loose].is-lifted .aside {
-  rotate: 4deg;
+  filter: drop-shadow(8px 12px 0 #0003);
 }
 
 @media (max-width: 760px) {
+  .frames > .frame-personal {
+    padding-left: var(--pad-x);
+  }
+  .frames > .frame-personal::before,
+  .frames > .frame-personal::after,
   .margin-note,
-  .sb-pencil {
+  .sb-pencil,
+  .draft-tag {
+    display: none;
+  }
+  .frame-personal .chapter-title h2::after {
     display: none;
   }
   .sb-book {
     width: min(340px, 80vw);
   }
-}
-/* SVG filters don't survive a 3D-turning page in Chrome; drop them mid-flip */
-.frames > .frame-personal:is(.is-leaving, .is-entering) :not(.art),
-.frames > .frame-personal:is(.is-leaving, .is-entering) .chapter-title::before {
-  filter: none !important;
 }

@@ -179,7 +179,9 @@ export const originNarration = {
 /* ── Chapter 6: Extras (番外編), the bonus pages at the back of the volume ── */
 // Everything here is from Priyanka; the stat numbers are jokes, edit freely.
 
-export const dataFile = {
+export type DataField = { label: string; value: string; edit?: string };
+
+export const dataFile: { fields: DataField[]; stats: { label: string; value: number }[] } = {
   fields: [
     { label: "Hometown", value: "Ghaziabad, Uttar Pradesh" },
     { label: "Fuel", value: "Ramen. Chai is a supporting character." },
@@ -188,7 +190,8 @@ export const dataFile = {
     { label: "Powered by", value: "Majboori (Hindi for “no other option”). See the comic." },
     { label: "Levelling up", value: "Working with AI. It says it's going great." },
     { label: "Cares about", value: "Politics and women's rights. Will bring them up at dinner." },
-    { label: "Self-assessment", value: "“Very basic.” The rest of this file disagrees." },
+    // the editor's red pen crosses out the value and writes the correction
+    { label: "Self-assessment", value: "“Very basic.”", edit: "The rest of this file disagrees." },
   ],
   stats: [
     { label: "Mandala symmetry", value: 10 },

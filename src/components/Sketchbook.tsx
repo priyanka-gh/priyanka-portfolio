@@ -1,7 +1,8 @@
 "use client";
 
-// Makes a frame behave like a page of her sketchbook, not a printed page:
-// - draw in the margins with a pencil (mouse or pen), and rub it out again
+// Makes a frame behave like one of her draft manga pages, not the printed book:
+// - sketch in the margins in non-photo-blue pencil (mouse or pen), and
+//   white it out again
 // - anything marked [data-loose] isn't glued down: pick it up and move it
 // It attaches to the frame it is placed in.
 
@@ -11,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 const NOT_PAPER =
   "a, button, input, [data-loose], .shape, .ticket, .yk, .datafile-sheet, .datafile-art, .chapter-title, .margin-note";
 
-export function Sketchbook({ eraser = "rub it out" }: { eraser?: string }) {
+export function Sketchbook({ page, eraser = "white it out" }: { page: number; eraser?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [drawn, setDrawn] = useState(false);
 
@@ -53,17 +54,18 @@ export function Sketchbook({ eraser = "rub it out" }: { eraser?: string }) {
       if (keep.width && keep.height) ctx.drawImage(keep, 0, 0, keep.width / dpr, keep.height / dpr);
     };
 
-    // a pencil line: a main stroke plus a faint, slightly offset one, like graphite
+    // a blue pencil line, the kind mangaka sketch in before inking: a main
+    // stroke plus a faint, slightly offset one
     const pencil = (a: { x: number; y: number }, b: { x: number; y: number }) => {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.strokeStyle = "rgba(54, 50, 44, 0.78)";
+      ctx.strokeStyle = "rgba(70, 150, 220, 0.85)";
       ctx.lineWidth = 1.5 + Math.random() * 0.7;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
-      ctx.strokeStyle = "rgba(54, 50, 44, 0.22)";
+      ctx.strokeStyle = "rgba(70, 150, 220, 0.3)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(a.x + 0.9, a.y + 0.6);
@@ -134,6 +136,9 @@ export function Sketchbook({ eraser = "rub it out" }: { eraser?: string }) {
   return (
     <>
       <canvas ref={canvas} className="sb-canvas" aria-hidden="true" />
+      <span className="draft-tag" aria-hidden="true">
+        <span lang="ja">番外編</span> · p.{page} · <span lang="ja">下書き</span> DRAFT
+      </span>
       {drawn && (
         <button type="button" className="sb-eraser" onClick={rubOut}>
           {eraser}

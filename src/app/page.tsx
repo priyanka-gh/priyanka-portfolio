@@ -402,10 +402,11 @@ export default function Home() {
         </section>
 
         <section id="data-file" className="frame chapter frame-personal frame-datafile" aria-label="Extras: character data file">
-          <Sketchbook />
+          <Sketchbook page={1} />
           <ChapterTitle id="extras" title="Character data file" />
           <p className="margin-note" aria-hidden="true">
-            psst. it&apos;s a sketchbook. doodle in the margins ✎
+            <span className="note-ed">Ed: is ramen really 11/10?</span>
+            <span className="note-me">→ yes. also, you can sketch in the margins ✎</span>
           </p>
           <div className="datafile">
             <div className="datafile-art">
@@ -420,7 +421,15 @@ export default function Home() {
                 {dataFile.fields.map((f) => (
                   <div key={f.label}>
                     <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
+                    <dd>
+                      {f.edit ? (
+                        <>
+                          <s className="red-strike">{f.value}</s> <span className="red-fix">{f.edit}</span>
+                        </>
+                      ) : (
+                        f.value
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -440,10 +449,11 @@ export default function Home() {
         </section>
 
         <section id="off-clock" className="frame chapter frame-personal" aria-label="Extras: off the clock">
-          <Sketchbook />
+          <Sketchbook page={2} />
           <ChapterTitle id="extras" title="Off the clock" />
           <p className="margin-note" aria-hidden="true">
-            none of these are glued down. go on, move them →
+            <span className="note-ed">Ed: these panels aren&apos;t glued down!!</span>
+            <span className="note-me">→ it&apos;s a feature. drag them around</span>
           </p>
           <div className="hobbies">
             {offTheClock.map((h, i) => (
@@ -471,10 +481,11 @@ export default function Home() {
         </section>
 
         <section id="watchlist" className="frame chapter frame-personal" aria-label="Extras: the watchlist">
-          <Sketchbook />
+          <Sketchbook page={3} />
           <ChapterTitle id="extras" title="The watchlist" note="rewatch counts classified" />
           <p className="margin-note" aria-hidden="true">
-            sort them by how hard you cried
+            <span className="note-ed">Ed: rank these by how hard you cried?</span>
+            <span className="note-me">→ they&apos;re all #1. move them anyway</span>
           </p>
           <ul className="tickets">
             {watchlist.map((w, i) => (
@@ -496,10 +507,11 @@ export default function Home() {
         </section>
 
         <section id="yonkoma" className="frame chapter frame-personal" aria-label="Extras: how I got into coding, a four-panel comic">
-          <Sketchbook />
+          <Sketchbook page={4} />
           <ChapterTitle id="extras" title="How I got into coding" note="a four-panel comic" />
           <p className="margin-note" aria-hidden="true">
-            drawn at 2 a.m. it shows.
+            <span className="note-ed">Ed: panel 3 needs more despair.</span>
+            <span className="note-me">→ it&apos;s a documentary.</span>
           </p>
           <ol className="yonkoma">
             {yonkoma.map((y, i) => (
